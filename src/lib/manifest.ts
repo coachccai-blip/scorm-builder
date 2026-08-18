@@ -14,7 +14,7 @@ function escapeXml(value: string): string {
  * tous les fichiers du zip déclarés, manifeste à la racine.
  */
 export function buildManifest(course: Course, files: string[]): string {
-  const id = `LEYTON-${course.slug.toUpperCase().replace(/[^A-Z0-9]/g, '-')}`
+  const id = `MODULE-${course.slug.toUpperCase().replace(/[^A-Z0-9]/g, '-')}`
   const declared = files
     .slice()
     .sort()

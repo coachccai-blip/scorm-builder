@@ -29,7 +29,7 @@
     "assets/svg/rdv-questions.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les trois questions qui cadrent un premier rendez-vous\">\n  <defs>\n    <linearGradient id=\"qCard\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".85\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".3\"/>\n    </linearGradient>\n  </defs>\n  <path d=\"M140 210 Q 400 60 660 210\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".14\" stroke-width=\"2\" stroke-dasharray=\"6 8\"/>\n  <g>\n    <rect x=\"60\" y=\"185\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <text x=\"140\" y=\"228\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">Le contexte</text>\n  </g>\n  <g>\n    <rect x=\"320\" y=\"70\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FF6633\" stroke-opacity=\".5\"/>\n    <text x=\"400\" y=\"113\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">Le verrou</text>\n  </g>\n  <g>\n    <rect x=\"580\" y=\"185\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <text x=\"660\" y=\"228\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">La trace</text>\n  </g>\n</svg>"
   },
   "theme": {
-    "palette": "leyton-immersive",
+    "palette": "immersive-dark",
     "accentHue": "orange"
   },
   "loops": [

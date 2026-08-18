@@ -1,4 +1,5 @@
-import { expect, test, type FrameLocator, type Page } from '@playwright/test'
+import type { FrameLocator, Page } from '@playwright/test'
+import { expect, test } from './atelier'
 
 /** Le module de référence sert de golden file : il couvre tous les types de blocs. */
 const REFERENCE = 'cir-decouverte'
@@ -74,35 +75,32 @@ test('chaque mécanique interactive répond à la souris', async ({ page }) => {
   const seen = { hotspots: false, sorting: false, branching: false, slider: false, quiz: false }
 
   for (let i = 1; i < total; i++) {
+    // Un seul geste par écran : c'est celui de la mécanique présente, s'il y en a une.
     if (await frame.locator('.lp-hot').count()) {
       await frame.locator('.lp-hot').first().click()
       await expect(frame.locator('.lp-hot-panel h4')).toBeVisible()
       seen.hotspots = true
-    }
-    if (await frame.locator('.lp-range').count()) {
+    } else if (await frame.locator('.lp-range').count()) {
       const before = await frame.locator('.lp-readout dd').first().textContent()
       await frame.locator('.lp-range').fill('100')
-      await frame.locator('.lp-range').dispatchEvent('input')
       await expect(frame.locator('.lp-readout dd').first()).not.toHaveText(before ?? '')
       seen.slider = true
-    }
-    if (await frame.locator('.lp-choice:not([disabled])').count()) {
+    } else if (await frame.locator('.lp-choice:not([disabled])').count()) {
       await frame.locator('.lp-choice:not([disabled])').first().click()
       await expect(frame.locator('.lp-outcome')).toBeVisible()
       seen.branching = true
-    }
-    if (await frame.locator('.lp-item:not([disabled])').count()) {
+    } else if (await frame.locator('.lp-item:not([disabled])').count()) {
       await frame.locator('.lp-item:not([disabled])').first().click()
       await frame.locator('.lp-bucket-pick').first().click()
       await expect(frame.locator('.lp-item[data-state]').first()).toBeVisible()
       seen.sorting = true
-    }
-    if (await frame.locator('.lp-option:not([disabled])').count()) {
+    } else if (await frame.locator('.lp-option:not([disabled])').count()) {
       await frame.locator('.lp-option:not([disabled])').first().click()
       await expect(frame.locator('.lp-why')).toBeVisible()
       seen.quiz = true
     }
-    await satisfyScreen(frame)
+
+    await expect(next).toBeEnabled()
     await next.click()
     await expect(counter).toHaveText(`${i + 1} / ${total}`)
   }

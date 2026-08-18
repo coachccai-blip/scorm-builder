@@ -1,7 +1,7 @@
-# Atelier SCORM — générateur de formations Leyton
+# Atelier SCORM — générateur de formations
 
 Application web qui transforme un sujet décrit en prompt en **module de micro-elearning
-SCORM 1.2** immersif et gamifié, aux couleurs Leyton, prêt à importer dans 360Learning —
+SCORM 1.2** immersif et gamifié, prêt à importer dans 360Learning —
 et qui archive toutes les formations produites sous forme de JSON versionné.
 
 **Application en ligne : https://coachccai-blip.github.io/scorm-builder/**
@@ -40,6 +40,7 @@ statique : ni serveur, ni sous-processus. Deux conséquences :
 |---|---|
 | Next.js + appels `claude -p` | Application 100 % client (Vite + React) ; **l'atelier prépare la consigne**, Claude Code l'exécute dans le dépôt |
 | Archive dans `~/Formations/` + `index.sqlite` | Archive dans `src/content/courses/*.json`, versionnée par git ; retouches non committées gardées dans le navigateur |
+| Application locale, donc privée | Site public : un écran d'entrée par mot de passe masque l'interface, sans être un contrôle d'accès (voir « Accès ») |
 | Extraction PPTX / PDF côté serveur | Le fichier est déposé dans `sources/` du dépôt et lu par Claude Code |
 | SVG dans `assets/svg/*.svg` | SVG inline dans le JSON (`assets`), **ressortis en fichiers** `assets/svg/*.svg` à l'export : le paquet SCORM respecte exactement l'arborescence du brief |
 
@@ -63,7 +64,7 @@ en bundle autonome, parce que ce sont **exactement les mêmes fichiers** qui ser
 
 ```bash
 npm test             # unitaires : schéma, suspend_data, manifeste, contrôles, contenus
-npm run test:e2e     # bout en bout : le module de référence, toutes ses interactions
+npm run test:e2e     # bout en bout : écran d'entrée, module de référence, paquet exporté
 npm run test:all     # les deux, sur l'application construite
 ```
 
@@ -118,7 +119,7 @@ Le zip contient :
 ├── imsmanifest.xml        SCORM 1.2, un seul SCO, aucun masteryscore
 ├── index.html             coquille qui charge le player
 ├── player/player.js       runtime générique
-├── player/player.css      thème Leyton immersif
+├── player/player.css      thème immersif sombre
 ├── course.json            le cours
 ├── course.js              le même cours, pour une ouverture en file://
 ├── assets/svg/*.svg       illustrations extraites du JSON
@@ -149,25 +150,52 @@ l'état CMI : c'est ce panneau qui donne confiance avant l'import.
 
 ---
 
-## Publication sur GitHub Pages
+## Accès
 
-L'application est construite dans `docs/`, committée sur `main`.
+L'atelier est protégé par un mot de passe demandé au premier chargement, retenu
+ensuite dans le navigateur ; le bouton **Verrouiller**, en pied de page, le
+redemande.
+
+À lire avant de s'y fier : le site est **statique**. Le mot de passe n'est pas
+vérifié par un serveur — seule son empreinte SHA-256 est publiée, jamais le mot
+de passe lui-même, mais l'écran d'entrée ne fait que masquer l'interface dans le
+navigateur. C'est une barrière contre les visiteurs de passage, pas un contrôle
+d'accès : **le dépôt étant public, n'y publiez aucune formation qui ne pourrait
+pas l'être**. Pour un vrai contrôle d'accès, il faudrait un hébergement avec
+authentification côté serveur.
+
+Le mot de passe se change dans `src/lib/access.ts`, en y plaçant la nouvelle
+empreinte :
 
 ```bash
-npm run build        # produit docs/
+node -e "console.log(require('crypto').createHash('sha256').update(process.argv[1]).digest('hex'))" 'nouveau mot de passe'
 ```
 
-Côté GitHub, une seule chose à régler, une fois pour toutes :
-**Settings → Pages → Source : Deploy from a branch → `main` / `/docs`**.
+## Publication sur GitHub Pages
 
-La base d'URL est `/scorm-builder/` (`vite.config.ts`). Pour un aperçu local à la racine :
-`BASE=/ npm run build`.
+Le site construit est écrit **à la racine du dépôt** et committé sur `main` :
+c'est ce que sert GitHub Pages pour ce projet
+(*Settings → Pages → Deploy from a branch → `main` / `(root)`*).
+
+```bash
+npm run build        # nettoie puis régénère index.html, assets/, player/, fonts/
+```
+
+Ces fichiers sont du **produit de build** : ne les éditez pas à la main. La page
+d'entrée de développement vit dans `app/index.html`, hors de leur chemin.
+
+Les chemins du site sont relatifs (`base: './'`), il fonctionne donc aussi bien à
+la racine d'un domaine que dans un sous-dossier. Un `docs/index.html` de
+redirection est également committé, pour que le site reste accessible si Pages
+est un jour reconfiguré sur le dossier `/docs`.
 
 ---
 
 ## Structure
 
 ```
+app/index.html           page d'entrée de développement (hors du chemin du build)
+scripts/clean-site.mjs   supprime les fichiers de build avant de les régénérer
 src/
 ├── lib/
 │   ├── schema.ts        schéma zod — source unique du typage et de la validation
@@ -177,6 +205,7 @@ src/
 │   ├── svg.ts           validation et nettoyage des illustrations
 │   ├── deliverables.ts  synopsis et prompt de vignette
 │   ├── prompts.ts       consignes destinées à Claude Code
+│   ├── access.ts        écran d'entrée (barrière d'interface, pas de sécurité)
 │   └── store.ts         archive : dépôt + retouches locales
 ├── player/              runtime générique, sans dépendance, CSS autonome
 ├── components/          interface de l'atelier

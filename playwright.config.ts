@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test'
 
 /**
  * Les tests de bout en bout tournent contre l'application construite,
- * servie exactement comme sur GitHub Pages (même base d'URL).
+ * servie comme sur GitHub Pages : le site est monté à la racine, et ses
+ * chemins sont relatifs, donc il fonctionnerait aussi dans un sous-dossier.
  */
 export default defineConfig({
   testDir: './tests/e2e',
@@ -20,7 +21,7 @@ export default defineConfig({
   use: {
     actionTimeout: 20_000,
     navigationTimeout: 30_000,
-    baseURL: 'http://127.0.0.1:4173/scorm-builder/',
+    baseURL: 'http://127.0.0.1:4173/',
     trace: 'off',
     // Chromium est déjà présent dans l'environnement : on ne retélécharge rien.
     launchOptions: process.env.CHROMIUM_PATH
@@ -33,7 +34,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npx vite preview --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173/scorm-builder/',
+    url: 'http://127.0.0.1:4173/',
     reuseExistingServer: true,
     timeout: 60_000,
   },

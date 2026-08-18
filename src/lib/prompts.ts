@@ -55,7 +55,7 @@ const SCHEMA_DIGEST = `Le fichier doit respecter exactement ce schéma (validé 
   "sources": [{ "type": "prompt" | "pptx" | "pdf", "filename": "...", "pages": 12, "note": "..." }],
   "objectives": ["<3 à 5 objectifs, formulés en verbes d'action>"],
   "assets": { "assets/svg/<nom>.svg": "<markup SVG complet, inline>" },
-  "theme": { "palette": "leyton-immersive", "accentHue": "orange" },
+  "theme": { "palette": "immersive-dark", "accentHue": "orange" },
   "loops": [ /* 3 à 4 boucles */ {
     "id": "l1", "title": "...", "objective": "...",
     "blocks": [ /* voir la bibliothèque ci-dessous */ ],
@@ -139,7 +139,7 @@ Attends ma validation ou mes corrections avant de rédiger quoi que ce soit.`
     .filter(Boolean)
     .join('\n')
 
-  return `Écris une nouvelle formation pour l'atelier SCORM Leyton.
+  return `Écris une nouvelle formation pour l'atelier SCORM.
 
 SUJET
 ${brief.subject.trim() || '(à préciser)'}
@@ -166,7 +166,7 @@ Si la validation échoue, corrige le JSON et relance, ne modifie ni le schéma n
 }
 
 export function buildModificationPrompt(course: Course, request: string): string {
-  return `Modifie une formation existante de l'atelier SCORM Leyton.
+  return `Modifie une formation existante de l'atelier SCORM.
 
 FICHIER À MODIFIER
 src/content/courses/${course.slug}.json — « ${course.title} », ${course.estimatedMinutes} minutes,

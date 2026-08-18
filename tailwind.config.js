@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Charte Leyton — le bleu domine, l'orange n'accentue que du secondaire.
+        // Le bleu domine, l'orange n'accentue que des éléments secondaires.
         ink: { DEFAULT: '#eaf1f7', 2: '#a7bacb', 3: '#6c8296' },
         bg: { DEFAULT: '#001624', 2: '#002235' },
         brand: '#002C49',

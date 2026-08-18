@@ -129,7 +129,7 @@ export function LmsPreview({ course }: { course: Course }) {
   const send = () => {
     const current = courseRef.current
     iframeRef.current?.contentWindow?.postMessage(
-      { type: 'leyton:load-course', course: current, assets: current.assets },
+      { type: 'atelier:load-course', course: current, assets: current.assets },
       '*',
     )
   }
@@ -137,7 +137,7 @@ export function LmsPreview({ course }: { course: Course }) {
   // Le player annonce qu'il est prêt ; on lui envoie le cours une fois, et une seule.
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if ((event.data as { type?: string })?.type === 'leyton:player-ready') {
+      if ((event.data as { type?: string })?.type === 'atelier:player-ready') {
         readyRef.current = true
         send()
       }

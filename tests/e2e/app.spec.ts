@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './atelier'
 
 test('la galerie affiche les formations archivées', async ({ page }) => {
   await page.goto('#/')

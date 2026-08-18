@@ -228,10 +228,10 @@ export const courseSchema = z
     assets: z.record(nonEmpty).default({}),
     theme: z
       .object({
-        palette: z.string().default('leyton-immersive'),
+        palette: z.string().default('immersive-dark'),
         accentHue: z.string().default('orange'),
       })
-      .default({ palette: 'leyton-immersive', accentHue: 'orange' }),
+      .default({ palette: 'immersive-dark', accentHue: 'orange' }),
     loops: z.array(loopSchema).min(3).max(4),
     summary: z.object({
       takeaways: z.array(nonEmpty).min(3).max(5),

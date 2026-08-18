@@ -112,7 +112,7 @@ class Player {
     this.steps = el('div', { class: 'lp-steps', role: 'presentation' })
     this.counter = el('div', { class: 'lp-counter' })
     const head = el('header', { class: 'lp-head' }, [
-      el('div', { class: 'lp-brand' }, [document.createTextNode('LEY'), el('b', { text: 'TON' })]),
+      el('div', { class: 'lp-mark', 'aria-hidden': 'true' }),
       el('div', { class: 'lp-head-title', text: this.course.title }),
       this.steps,
       this.counter,
@@ -427,12 +427,12 @@ async function boot() {
   // Aperçu dans l'application : le cours arrive par postMessage.
   window.addEventListener('message', (event: MessageEvent) => {
     const data = event.data as { type?: string; course?: unknown; assets?: Record<string, string> }
-    if (data?.type === 'leyton:load-course') {
+    if (data?.type === 'atelier:load-course') {
       mounted = true
       mount(root, data.course, { assets: data.assets })
     }
   })
-  window.parent?.postMessage({ type: 'leyton:player-ready' }, '*')
+  window.parent?.postMessage({ type: 'atelier:player-ready' }, '*')
 
   // Paquet SCORM sans course.js : on lit course.json à côté de index.html.
   try {

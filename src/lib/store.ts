@@ -13,7 +13,7 @@ import { migrate, parseCourse, type Course } from './schema'
  * Le JSON reste la source de vérité dans les deux cas ; le SCORM est regénéré à la demande.
  */
 
-const STORAGE_KEY = 'leyton.formations.v1'
+const STORAGE_KEY = 'atelier.formations.v1'
 
 const bundled = import.meta.glob<{ default: unknown }>('../content/courses/*.json', {
   eager: true,

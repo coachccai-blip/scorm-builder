@@ -82,7 +82,7 @@ export function Deliverables({ course }: { course: Course }) {
           </div>
 
           <div className="min-w-0 p-6">
-            <SectionTitle hint="À coller dans un générateur d’images. Le prompt est dérivé du cours lui-même : sujet, chiffre marquant, séquences — et il impose la charte Leyton, bleu dominant, orange en accent seulement.">
+            <SectionTitle hint="À coller dans un générateur d’images. Le prompt est dérivé du cours lui-même : sujet, chiffre marquant, séquences — et il impose la charte du thème, bleu dominant, orange en accent seulement.">
               <span className="inline-flex items-center gap-2">
                 <Icon name="image" size={18} />
                 Prompt de vignette

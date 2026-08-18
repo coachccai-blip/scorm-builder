@@ -1,10 +1,12 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { store } from '../lib/store'
 import { navigate, useRoute } from './useRoute'
 import { Gallery } from '../components/Gallery'
 import { NewCourse } from '../components/NewCourse'
 import { CourseView } from '../components/CourseView'
 import { About } from '../components/About'
+import { Gate } from '../components/Gate'
+import { isUnlocked, lock } from '../lib/access'
 import { Button, Icon } from '../components/ui'
 
 function Header() {
@@ -22,7 +24,9 @@ function Header() {
         >
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand ring-1 ring-white/10">
             <svg viewBox="0 0 32 32" className="h-5 w-5" aria-hidden="true">
-              <path d="M9 8h4v12h9v4H9z" fill="#FF6633" />
+              <rect x="9" y="9" width="14" height="3" rx="1.5" fill="#FF6633" />
+              <rect x="9" y="15" width="10" height="3" rx="1.5" fill="#eaf1f7" />
+              <rect x="9" y="21" width="6" height="3" rx="1.5" fill="#6c8296" />
             </svg>
           </span>
           <span className="leading-tight">
@@ -30,7 +34,7 @@ function Header() {
               Atelier SCORM
             </span>
             <span className="block text-[10.5px] font-semibold uppercase tracking-[.2em] text-ink-3">
-              Leyton
+              Micro-elearning
             </span>
           </span>
         </a>
@@ -71,9 +75,20 @@ function Footer() {
     <footer className="mt-16 border-t border-white/10 py-8">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-6 gap-y-2 px-5 text-[12px] text-ink-3 sm:px-8">
         <span>SCORM 1.2 · sans seuil de réussite · aucune ressource externe dans les paquets</span>
-        <span className="ml-auto flex items-center gap-1.5">
-          <Icon name="shield" size={14} />
-          Le JSON est la source de vérité — le SCORM est regénéré à la demande
+        <span className="ml-auto flex items-center gap-4">
+          <span className="flex items-center gap-1.5">
+            <Icon name="shield" size={14} />
+            Le JSON est la source de vérité — le SCORM est regénéré à la demande
+          </span>
+          <button
+            onClick={() => {
+              lock()
+              location.reload()
+            }}
+            className="text-ink-3 underline underline-offset-2 transition hover:text-ink-2"
+          >
+            Verrouiller
+          </button>
         </span>
       </div>
     </footer>
@@ -83,6 +98,9 @@ function Footer() {
 export function App() {
   const route = useRoute()
   const entries = useSyncExternalStore(store.subscribe, store.snapshot, store.snapshot)
+  const [open, setOpen] = useState(isUnlocked)
+
+  if (!open) return <Gate onOpen={() => setOpen(true)} />
 
   return (
     <div className="flex min-h-screen flex-col">

@@ -36,7 +36,7 @@ Le schéma fait autorité : `src/lib/schema.ts`. Les points qui font échouer la
 - Le feedback des questions a le ton d'un formateur bienveillant : jamais « Faux ».
 - Chaque question doit être répondable à partir du contenu de sa propre boucle.
 
-## Charte
+## Thème
 
 Le bleu domine, l'orange n'accentue que des éléments secondaires — jamais l'inverse.
 Fond `#001624` / `#002235`, bleu `#002C49`, textes `#eaf1f7` et `#a7bacb`,
@@ -64,4 +64,8 @@ npm run build && npm run test:e2e
 - Ajouter un type de bloc sans son rendu dans `src/player/blocks.ts` **et** son test.
 - Introduire une ressource externe (CDN, police distante, image distante) où que ce soit :
   un paquet SCORM doit fonctionner dans un intranet fermé.
-- Committer `docs/` sans avoir relancé `npm run build`.
+- Éditer à la main les fichiers produits par le build à la racine
+  (`index.html`, `assets/`, `player/`, `fonts/`) : ils sont régénérés par
+  `npm run build`. La page d'entrée de développement est `app/index.html`.
+- Committer une modification du player ou de l'interface sans avoir relancé
+  `npm run build` : le site publié serait en retard sur les sources.
