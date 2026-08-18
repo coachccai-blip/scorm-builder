@@ -372,21 +372,17 @@ POINT D'ARRÊT — à respecter :
 Commence par me présenter, dans ta réponse et sans écrire de fichier :
   1. le cadrage : public, prérequis, 3 à 5 objectifs en verbes d'action, notions clés, idées reçues à corriger, vocabulaire à bannir ou à expliquer ;
   2. le plan : les 3 à 4 boucles, avec pour chacune son titre, son objectif, son angle d'attaque, la mécanique interactive retenue et pourquoi, et la répartition des questions.
-Attends ma validation ou mes corrections avant de rédiger quoi que ce soit.`:"";return`Écris une nouvelle formation pour l'atelier SCORM Leyton.
+Attends ma validation ou mes corrections avant de rédiger quoi que ce soit.`:"",r=[`- Public visé : ${e.audience}`,`- Langue : ${e.lang==="fr"?"français":"anglais"} (un module = une langue)`,`- Durée cible : ${e.minutes} minutes`,`- Ton : ${e.tone}`,e.mustCover.trim()&&`- Points à absolument couvrir :
+${e.mustCover.trim().split(`
+`).map(s=>`    · ${s.trim()}`).join(`
+`)}`,e.sources.trim()&&`- Sources fournies : ${e.sources.trim()}`].filter(Boolean).join(`
+`);return`Écris une nouvelle formation pour l'atelier SCORM Leyton.
 
 SUJET
 ${e.subject.trim()||"(à préciser)"}
 
 CADRE
-- Public visé : ${e.audience}
-- Langue : ${e.lang==="fr"?"français":"anglais"} (un module = une langue)
-- Durée cible : ${e.minutes} minutes
-- Ton : ${e.tone}
-${e.mustCover.trim()?`- Points à absolument couvrir :
-${e.mustCover.trim().split(`
-`).map(r=>`    · ${r.trim()}`).join(`
-`)}`:""}
-${e.sources.trim()?`- Sources fournies : ${e.sources.trim()}`:""}
+${r}
 
 FORMAT PÉDAGOGIQUE
 Micro-elearning : 3 à 4 boucles « théorie immersive → mini-quiz », 5 questions au maximum sur

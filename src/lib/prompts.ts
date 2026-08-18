@@ -123,18 +123,29 @@ Commence par me présenter, dans ta réponse et sans écrire de fichier :
 Attends ma validation ou mes corrections avant de rédiger quoi que ce soit.`
     : ''
 
+  const frame = [
+    `- Public visé : ${brief.audience}`,
+    `- Langue : ${brief.lang === 'fr' ? 'français' : 'anglais'} (un module = une langue)`,
+    `- Durée cible : ${brief.minutes} minutes`,
+    `- Ton : ${brief.tone}`,
+    brief.mustCover.trim() &&
+      `- Points à absolument couvrir :\n${brief.mustCover
+        .trim()
+        .split('\n')
+        .map((line) => `    · ${line.trim()}`)
+        .join('\n')}`,
+    brief.sources.trim() && `- Sources fournies : ${brief.sources.trim()}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
   return `Écris une nouvelle formation pour l'atelier SCORM Leyton.
 
 SUJET
 ${brief.subject.trim() || '(à préciser)'}
 
 CADRE
-- Public visé : ${brief.audience}
-- Langue : ${brief.lang === 'fr' ? 'français' : 'anglais'} (un module = une langue)
-- Durée cible : ${brief.minutes} minutes
-- Ton : ${brief.tone}
-${brief.mustCover.trim() ? `- Points à absolument couvrir :\n${brief.mustCover.trim().split('\n').map((l) => `    · ${l.trim()}`).join('\n')}` : ''}
-${brief.sources.trim() ? `- Sources fournies : ${brief.sources.trim()}` : ''}
+${frame}
 
 FORMAT PÉDAGOGIQUE
 Micro-elearning : 3 à 4 boucles « théorie immersive → mini-quiz », 5 questions au maximum sur
