@@ -1,0 +1,184 @@
+# Atelier SCORM — générateur de formations Leyton
+
+Application web qui transforme un sujet décrit en prompt en **module de micro-elearning
+SCORM 1.2** immersif et gamifié, aux couleurs Leyton, prêt à importer dans 360Learning —
+et qui archive toutes les formations produites sous forme de JSON versionné.
+
+**Application en ligne : https://coachccai-blip.github.io/scorm-builder/**
+
+---
+
+## Le principe d'architecture
+
+**Le cours généré n'est jamais du code.** L'IA produit un seul artefact : un `course.json`
+validé par un schéma zod. Un *player* générique, écrit une fois à la main et testé, sait
+rendre n'importe quel document conforme.
+
+```
+prompt / PPTX / PDF  →  Claude Code  →  course.json (+ SVG inline)
+                                            │
+                        ┌───────────────────┴────────────────────┐
+                        ▼                                        ▼
+               aperçu dans l'app                      build SCORM 1.2 (.zip)
+               (fausse API LMS)                       player + course.json
+```
+
+Conséquences, toutes souhaitables :
+
+- la qualité visuelle et le comportement SCORM ne dépendent pas de l'humeur d'une génération ;
+- améliorer le player améliore rétroactivement **toutes** les formations déjà archivées ;
+- le JSON est éditable, versionnable, diffable, traduisible ;
+- les tests portent sur le player, pas sur chaque cours.
+
+## Où le brief a été adapté
+
+Le brief d'origine décrivait une application Next.js locale appelant `claude -p` en
+sous-processus. L'application est ici publiée sur **GitHub Pages**, qui ne sert que du
+statique : ni serveur, ni sous-processus. Deux conséquences :
+
+| Brief | Ici |
+|---|---|
+| Next.js + appels `claude -p` | Application 100 % client (Vite + React) ; **l'atelier prépare la consigne**, Claude Code l'exécute dans le dépôt |
+| Archive dans `~/Formations/` + `index.sqlite` | Archive dans `src/content/courses/*.json`, versionnée par git ; retouches non committées gardées dans le navigateur |
+| Extraction PPTX / PDF côté serveur | Le fichier est déposé dans `sources/` du dépôt et lu par Claude Code |
+| SVG dans `assets/svg/*.svg` | SVG inline dans le JSON (`assets`), **ressortis en fichiers** `assets/svg/*.svg` à l'export : le paquet SCORM respecte exactement l'arborescence du brief |
+
+Tout le reste — schéma, bibliothèque de blocs, règles structurelles, contrat SCORM,
+contrôles avant export, thème immersif — est conforme au brief.
+
+---
+
+## Démarrer
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+`predev` construit le player avant de lancer l'application : il est bâti à part,
+en bundle autonome, parce que ce sont **exactement les mêmes fichiers** qui servent
+à l'aperçu et à chaque paquet SCORM produit.
+
+### Tests
+
+```bash
+npm test             # unitaires : schéma, suspend_data, manifeste, contrôles, contenus
+npm run test:e2e     # bout en bout : le module de référence, toutes ses interactions
+npm run test:all     # les deux, sur l'application construite
+```
+
+Le module de référence `src/content/courses/cir-decouverte.json` sert de *golden file* :
+il couvre tous les types de blocs et c'est la première chose à faire tourner après chaque
+modification du player.
+
+Si Chromium est déjà installé dans l'environnement, indiquez-le au lieu de le retélécharger :
+
+```bash
+CHROMIUM_PATH=/chemin/vers/chrome npm run test:e2e
+```
+
+---
+
+## Ajouter ou modifier une formation
+
+Une formation = **un fichier JSON**. Ajouter le fichier suffit à la faire apparaître
+dans la galerie.
+
+```
+src/content/courses/
+├── cir-decouverte.json      module de référence (FR, 4 séquences, tous les blocs)
+├── premier-rendez-vous.json (FR, 3 séquences)
+└── rd-relief-basics.json    (EN, 3 séquences)
+```
+
+Depuis l'application : **Nouvelle formation** → décrire le sujet → *Copier la consigne*.
+La consigne produite contient le schéma complet, les règles structurelles, les consignes
+de rédaction et la charte. Collez-la dans Claude Code, ouvert à la racine du dépôt.
+
+Pour modifier un cours existant : onglet **Éditeur** → champ « demande une modification ».
+
+Le fichier écrit doit passer `npm test` : la validation du schéma et les contrôles avant
+export sont exécutés sur **toutes** les formations du dépôt.
+
+---
+
+## Ce que produit l'application
+
+| Livrable | Où | Contenu |
+|---|---|---|
+| `<slug>-scorm12.zip` | onglet Contrôles, ou galerie | paquet SCORM 1.2 complet, polices embarquées |
+| `<slug>.json` | partout | la source de vérité, autosuffisante |
+| `<slug>-synopsis.md` | onglet Livrables | la fiche du cours pour le catalogue du LMS |
+| `<slug>-vignette-prompt.txt` | onglet Livrables | prompt prêt à coller dans un générateur d'images |
+
+Le zip contient :
+
+```
+<slug>-scorm12.zip
+├── imsmanifest.xml        SCORM 1.2, un seul SCO, aucun masteryscore
+├── index.html             coquille qui charge le player
+├── player/player.js       runtime générique
+├── player/player.css      thème Leyton immersif
+├── course.json            le cours
+├── course.js              le même cours, pour une ouverture en file://
+├── assets/svg/*.svg       illustrations extraites du JSON
+└── fonts/montserrat-*.woff2 + OFL.txt
+```
+
+Aucune ressource externe : ni CDN, ni Google Fonts, ni analytics. Un paquet SCORM doit
+fonctionner dans un intranet fermé.
+
+---
+
+## Le contrat SCORM 1.2
+
+| Donnée | Comportement |
+|---|---|
+| `cmi.core.lesson_status` | `incomplete` au lancement, `completed` quand tous les écrans ont été vus **et** tous les quiz répondus |
+| `cmi.core.score.raw` | score sur 100, informatif, ne conditionne rien |
+| `cmi.core.lesson_location` | identifiant de l'écran courant |
+| `cmi.suspend_data` | écrans vus, réponses, position — format compact, limite stricte de 4 096 caractères |
+| `cmi.core.exit` | `suspend` en cours de route, vide une fois le module complété |
+| `cmi.interactions.n` | une entrée par question : `id`, `type=choice`, `student_response`, `result` |
+
+Le wrapper cherche `window.API` en remontant `parent` puis `opener` (12 niveaux maximum)
+et bascule silencieusement en mode sans suivi hors LMS.
+
+L'onglet **Aperçu LMS** branche une fausse API SCORM et affiche en direct les appels et
+l'état CMI : c'est ce panneau qui donne confiance avant l'import.
+
+---
+
+## Publication sur GitHub Pages
+
+L'application est construite dans `docs/`, committée sur `main`.
+
+```bash
+npm run build        # produit docs/
+```
+
+Côté GitHub, une seule chose à régler, une fois pour toutes :
+**Settings → Pages → Source : Deploy from a branch → `main` / `/docs`**.
+
+La base d'URL est `/scorm-builder/` (`vite.config.ts`). Pour un aperçu local à la racine :
+`BASE=/ npm run build`.
+
+---
+
+## Structure
+
+```
+src/
+├── lib/
+│   ├── schema.ts        schéma zod — source unique du typage et de la validation
+│   ├── checks.ts        contrôles avant export, bloquants et signalés
+│   ├── manifest.ts      imsmanifest.xml + coquille index.html
+│   ├── package.ts       construction du zip SCORM (JSZip)
+│   ├── svg.ts           validation et nettoyage des illustrations
+│   ├── deliverables.ts  synopsis et prompt de vignette
+│   ├── prompts.ts       consignes destinées à Claude Code
+│   └── store.ts         archive : dépôt + retouches locales
+├── player/              runtime générique, sans dépendance, CSS autonome
+├── components/          interface de l'atelier
+└── content/courses/     les formations, une par fichier
+```

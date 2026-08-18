@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "5f1c1f28-4a2c-4b30-9d43-2a1c9e6c7b01",
+  "slug": "cir-decouverte",
+  "lang": "fr",
+  "title": "Le CIR en 8 minutes",
+  "subtitle": "Ce qu’un consultant junior doit savoir avant son premier rendez-vous",
+  "audience": "consultant junior",
+  "estimatedMinutes": 8,
+  "createdAt": "2026-08-18T09:00:00.000Z",
+  "tags": [
+    "fiscalité",
+    "CIR",
+    "module de référence"
+  ],
+  "sources": [
+    {
+      "type": "prompt",
+      "note": "Module de référence écrit à la main : il sert de golden file au player."
+    }
+  ],
+  "objectives": [
+    "Expliquer à quoi sert le CIR avec ses propres mots",
+    "Distinguer une dépense qui entre dans l’assiette d’une dépense qui n’y entre pas",
+    "Situer les quatre moments qui font un dossier défendable",
+    "Citer les trois pièges les plus fréquents dans un dossier"
+  ],
+  "assets": {
+    "assets/svg/cir-hero.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Des dépenses de recherche transformées en créance fiscale\">\n  <defs>\n    <linearGradient id=\"cirBeam\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#002C49\"/>\n      <stop offset=\"1\" stop-color=\"#FF6633\"/>\n    </linearGradient>\n    <linearGradient id=\"cirPanel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".85\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".35\"/>\n    </linearGradient>\n  </defs>\n  <g>\n    <rect x=\"40\" y=\"70\" width=\"200\" height=\"160\" rx=\"16\" fill=\"url(#cirPanel)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <text x=\"140\" y=\"112\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"13\" letter-spacing=\"2\">DÉPENSES</text>\n    <circle cx=\"95\" cy=\"160\" r=\"17\" fill=\"none\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <circle cx=\"140\" cy=\"160\" r=\"17\" fill=\"none\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <circle cx=\"185\" cy=\"160\" r=\"17\" fill=\"none\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <text x=\"140\" y=\"205\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12\">salaires · amortissements · sous-traitance</text>\n  </g>\n  <g>\n    <path d=\"M250 150 L540 150\" stroke=\"url(#cirBeam)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-dasharray=\"14 10\"/>\n    <path d=\"M520 136 L548 150 L520 164 Z\" fill=\"#FF6633\"/>\n    <text x=\"395\" y=\"128\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"13\" letter-spacing=\"1\">30 % DE L’ASSIETTE</text>\n  </g>\n  <g>\n    <rect x=\"560\" y=\"70\" width=\"200\" height=\"160\" rx=\"16\" fill=\"url(#cirPanel)\" stroke=\"#FF6633\" stroke-opacity=\".55\"/>\n    <text x=\"660\" y=\"112\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"13\" letter-spacing=\"2\">CRÉANCE</text>\n    <path d=\"M600 190 L620 165 L645 178 L672 140 L700 155 L722 125\" fill=\"none\" stroke=\"#FF6633\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <circle cx=\"722\" cy=\"125\" r=\"5\" fill=\"#FF6633\"/>\n    <text x=\"660\" y=\"215\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12\">imputée sur l’impôt ou remboursée</text>\n  </g>\n</svg>",
+    "assets/svg/cir-eligible.svg": "<svg viewBox=\"0 0 800 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les trois conditions cumulatives d'une dépense éligible\">\n  <defs>\n    <linearGradient id=\"condFill\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".9\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".3\"/>\n    </linearGradient>\n  </defs>\n  <g>\n    <rect x=\"30\" y=\"60\" width=\"220\" height=\"160\" rx=\"16\" fill=\"url(#condFill)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <circle cx=\"140\" cy=\"112\" r=\"26\" fill=\"none\" stroke=\"#FF6633\" stroke-width=\"2.5\"/>\n    <text x=\"140\" y=\"119\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"18\" font-weight=\"700\">1</text>\n    <text x=\"140\" y=\"163\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"15\" font-weight=\"600\">Incertitude</text>\n    <text x=\"140\" y=\"188\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12\">le résultat n’était pas acquis</text>\n  </g>\n  <g>\n    <rect x=\"290\" y=\"60\" width=\"220\" height=\"160\" rx=\"16\" fill=\"url(#condFill)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <circle cx=\"400\" cy=\"112\" r=\"26\" fill=\"none\" stroke=\"#FF6633\" stroke-width=\"2.5\"/>\n    <text x=\"400\" y=\"119\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"18\" font-weight=\"700\">2</text>\n    <text x=\"400\" y=\"163\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"15\" font-weight=\"600\">Démarche</text>\n    <text x=\"400\" y=\"188\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12\">hypothèses, essais, mesures</text>\n  </g>\n  <g>\n    <rect x=\"550\" y=\"60\" width=\"220\" height=\"160\" rx=\"16\" fill=\"url(#condFill)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <circle cx=\"660\" cy=\"112\" r=\"26\" fill=\"none\" stroke=\"#FF6633\" stroke-width=\"2.5\"/>\n    <text x=\"660\" y=\"119\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"18\" font-weight=\"700\">3</text>\n    <text x=\"660\" y=\"163\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"15\" font-weight=\"600\">Trace</text>\n    <text x=\"660\" y=\"188\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12\">écrite, datée, contemporaine</text>\n  </g>\n  <path d=\"M250 140 L290 140 M510 140 L550 140\" stroke=\"#FF6633\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <text x=\"400\" y=\"252\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">Les trois conditions sont cumulatives : il en manque une, la dépense sort de l’assiette.</text>\n</svg>",
+    "assets/svg/cir-process.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les quatre moments d'un dossier CIR sur une année\">\n  <defs>\n    <linearGradient id=\"rail\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#002C49\"/>\n      <stop offset=\"0.55\" stop-color=\"#0a4a72\"/>\n      <stop offset=\"1\" stop-color=\"#C34024\"/>\n    </linearGradient>\n  </defs>\n  <g>\n    <rect x=\"60\" y=\"150\" width=\"680\" height=\"8\" rx=\"4\" fill=\"url(#rail)\"/>\n    <rect x=\"60\" y=\"150\" width=\"680\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".08\"/>\n  </g>\n  <g>\n    <circle cx=\"130\" cy=\"154\" r=\"9\" fill=\"#001624\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <circle cx=\"330\" cy=\"154\" r=\"9\" fill=\"#001624\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <circle cx=\"530\" cy=\"154\" r=\"9\" fill=\"#001624\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <circle cx=\"700\" cy=\"154\" r=\"9\" fill=\"#001624\" stroke=\"#FF6633\" stroke-width=\"2\"/>\n  </g>\n  <g font-family=\"Montserrat, Arial\">\n    <text x=\"130\" y=\"120\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-size=\"14\" font-weight=\"600\">Janvier</text>\n    <text x=\"130\" y=\"198\" text-anchor=\"middle\" fill=\"#6c8296\" font-size=\"12\">on cadre les projets</text>\n    <text x=\"330\" y=\"120\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-size=\"14\" font-weight=\"600\">En continu</text>\n    <text x=\"330\" y=\"198\" text-anchor=\"middle\" fill=\"#6c8296\" font-size=\"12\">on trace les travaux</text>\n    <text x=\"530\" y=\"120\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-size=\"14\" font-weight=\"600\">Clôture</text>\n    <text x=\"530\" y=\"198\" text-anchor=\"middle\" fill=\"#6c8296\" font-size=\"12\">on chiffre l’assiette</text>\n    <text x=\"700\" y=\"120\" text-anchor=\"middle\" fill=\"#FF6633\" font-size=\"14\" font-weight=\"600\">Mai</text>\n    <text x=\"700\" y=\"198\" text-anchor=\"middle\" fill=\"#6c8296\" font-size=\"12\">on déclare</text>\n  </g>\n  <g>\n    <rect x=\"70\" y=\"232\" width=\"660\" height=\"42\" rx=\"10\" fill=\"#002C49\" fill-opacity=\".35\" stroke=\"#FFFFFF\" stroke-opacity=\".1\"/>\n    <text x=\"400\" y=\"258\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">Un dossier se construit toute l’année. Reconstitué en avril, il perd l’essentiel de sa valeur.</text>\n  </g>\n</svg>",
+    "assets/svg/cir-sim.svg": "<svg viewBox=\"0 0 520 340\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Effet du taux de traçabilité sur l'assiette retenue\">\n  <defs>\n    <linearGradient id=\"simLow\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#ff5f7e\" stop-opacity=\".75\"/>\n      <stop offset=\"1\" stop-color=\"#ff5f7e\" stop-opacity=\".25\"/>\n    </linearGradient>\n    <linearGradient id=\"simMid\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#FF6633\" stop-opacity=\".8\"/>\n      <stop offset=\"1\" stop-color=\"#FF6633\" stop-opacity=\".25\"/>\n    </linearGradient>\n    <linearGradient id=\"simHigh\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#35d39a\" stop-opacity=\".8\"/>\n      <stop offset=\"1\" stop-color=\"#35d39a\" stop-opacity=\".25\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"20\" y=\"20\" width=\"480\" height=\"300\" rx=\"16\" fill=\"#002C49\" fill-opacity=\".35\" stroke=\"#FFFFFF\" stroke-opacity=\".12\"/>\n  <line x1=\"70\" y1=\"270\" x2=\"470\" y2=\"270\" stroke=\"#FFFFFF\" stroke-opacity=\".18\" stroke-width=\"2\"/>\n  <line x1=\"70\" y1=\"70\" x2=\"70\" y2=\"270\" stroke=\"#FFFFFF\" stroke-opacity=\".18\" stroke-width=\"2\"/>\n  <text x=\"270\" y=\"300\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12\">assiette effectivement défendable</text>\n  <g id=\"state-low\">\n    <rect x=\"110\" y=\"215\" width=\"70\" height=\"55\" rx=\"6\" fill=\"url(#simLow)\"/>\n    <rect x=\"210\" y=\"230\" width=\"70\" height=\"40\" rx=\"6\" fill=\"url(#simLow)\"/>\n    <rect x=\"310\" y=\"245\" width=\"70\" height=\"25\" rx=\"6\" fill=\"url(#simLow)\"/>\n    <text x=\"270\" y=\"120\" text-anchor=\"middle\" fill=\"#ff5f7e\" font-family=\"Montserrat, Arial\" font-size=\"17\" font-weight=\"700\">Dossier fragile</text>\n    <text x=\"270\" y=\"148\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">l’essentiel tombe en cas de contrôle</text>\n  </g>\n  <g id=\"state-mid\">\n    <rect x=\"110\" y=\"160\" width=\"70\" height=\"110\" rx=\"6\" fill=\"url(#simMid)\"/>\n    <rect x=\"210\" y=\"185\" width=\"70\" height=\"85\" rx=\"6\" fill=\"url(#simMid)\"/>\n    <rect x=\"310\" y=\"205\" width=\"70\" height=\"65\" rx=\"6\" fill=\"url(#simMid)\"/>\n    <text x=\"270\" y=\"120\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"17\" font-weight=\"700\">Dossier discutable</text>\n    <text x=\"270\" y=\"148\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">défendable, au prix d’un long échange</text>\n  </g>\n  <g id=\"state-high\">\n    <rect x=\"110\" y=\"100\" width=\"70\" height=\"170\" rx=\"6\" fill=\"url(#simHigh)\"/>\n    <rect x=\"210\" y=\"118\" width=\"70\" height=\"152\" rx=\"6\" fill=\"url(#simHigh)\"/>\n    <rect x=\"310\" y=\"132\" width=\"70\" height=\"138\" rx=\"6\" fill=\"url(#simHigh)\"/>\n    <text x=\"270\" y=\"70\" text-anchor=\"middle\" fill=\"#35d39a\" font-family=\"Montserrat, Arial\" font-size=\"17\" font-weight=\"700\">Dossier solide</text>\n    <text x=\"270\" y=\"92\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">chaque euro est rattaché à une trace</text>\n  </g>\n</svg>"
+  },
+  "theme": {
+    "palette": "leyton-immersive",
+    "accentHue": "orange"
+  },
+  "loops": [
+    {
+      "id": "l1",
+      "title": "Pourquoi le CIR existe",
+      "objective": "Comprendre l’intention du dispositif avant sa mécanique",
+      "blocks": [
+        {
+          "type": "hero",
+          "title": "Le CIR en 8 minutes",
+          "tagline": "Un dispositif que tout le monde cite, que peu de gens savent expliquer simplement. Voici ce qu’il faut en avoir compris avant d’entrer chez un client.",
+          "figures": [
+            {
+              "value": "30 %",
+              "label": "des dépenses de recherche, remboursées par l’État",
+              "icon": "euro"
+            },
+            {
+              "value": "3 ans",
+              "label": "le délai pendant lequel l’administration peut contrôler",
+              "icon": "shield"
+            },
+            {
+              "value": "8 min",
+              "label": "pour tenir la conversation sans jargon",
+              "icon": "clock"
+            }
+          ],
+          "icon": "euro"
+        },
+        {
+          "type": "narrative",
+          "heading": "Un remboursement, pas une subvention",
+          "body": [
+            "Le crédit d’impôt recherche est une créance sur l’État. Une entreprise qui a engagé des travaux de recherche l’an dernier en récupère 30 %. Elle les déduit de son impôt sur les sociétés, et si elle n’a pas d’impôt à payer, l’État lui verse la somme. Une PME de trente personnes qui dépense 400 000 euros en recherche récupère 120 000 euros.",
+            "La différence avec une subvention compte. Une subvention se demande avant, elle s’obtient ou non, elle est fléchée sur un projet précis. Le CIR se déclare après, sur des travaux déjà réalisés, et il n’y a rien à négocier : soit les dépenses remplissent les conditions, soit elles ne les remplissent pas.",
+            "Cette logique explique tout le reste du métier. Comme personne ne valide le dossier au départ, la seule preuve disponible en cas de contrôle est ce que l’entreprise a écrit pendant ses travaux. Le consultant ne vend pas un dossier : il aide à produire cette trace au bon moment."
+          ],
+          "visual": {
+            "svg": "assets/svg/cir-hero.svg",
+            "caption": "Des dépenses déjà engagées deviennent une créance sur l’État.",
+            "animate": "reveal"
+          },
+          "callout": {
+            "label": "À retenir",
+            "text": "Le CIR ne se demande pas, il se déclare — et se justifie jusqu’à trois ans plus tard.",
+            "emoji": "🧾"
+          },
+          "icon": "compass"
+        },
+        {
+          "type": "keypoints",
+          "heading": "Trois phrases à garder en tête",
+          "points": [
+            {
+              "text": "Le CIR rembourse 30 % des dépenses de recherche déjà engagées.",
+              "emoji": "💶"
+            },
+            {
+              "text": "C’est un droit ouvert par la loi, pas une aide accordée au cas par cas.",
+              "emoji": "⚖️"
+            },
+            {
+              "text": "La contrepartie de ce droit, c’est la qualité de la trace écrite.",
+              "emoji": "📝"
+            }
+          ],
+          "icon": "lightbulb"
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l1q1",
+            "text": "Un client vous demande s’il doit déposer un dossier CIR avant de lancer ses travaux. Que lui répondez-vous ?",
+            "options": [
+              "Oui : sans accord préalable de l’administration, les dépenses ne comptent pas.",
+              "Non : le CIR se déclare après coup, sur des travaux déjà réalisés.",
+              "Oui, mais seulement au-delà de 100 000 euros de dépenses annuelles.",
+              "Non, et aucune trace écrite ne sera jamais demandée."
+            ],
+            "answer": 1,
+            "why": "Le CIR se déclare l’année suivante, sur des dépenses déjà engagées : aucun accord préalable n’est nécessaire. C’est justement ce qui déplace toute la difficulté vers la justification, jusqu’à trois ans plus tard."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Ce qui entre dans l’assiette",
+      "objective": "Séparer une dépense éligible d’une dépense qui ne l’est pas",
+      "blocks": [
+        {
+          "type": "narrative",
+          "heading": "Trois conditions, toutes obligatoires",
+          "body": [
+            "L’assiette est la base de calcul : c’est l’ensemble des dépenses sur lesquelles s’appliquent les 30 %. Une dépense y entre si elle finance des travaux qui remplissent trois conditions. Elles sont cumulatives — il en manque une, la dépense sort.",
+            "Première condition : au départ, personne ne savait si ça allait marcher. Un développement qui applique une méthode connue n’est pas de la recherche, même s’il est long et difficile. Deuxième : les équipes ont procédé par hypothèses, essais et mesures. Troisième : il en reste quelque chose d’écrit, daté, produit pendant les travaux.",
+            "Sur le terrain, c’est la troisième qui coince. Le fond du projet est souvent solide ; ce qui manque, c’est une trace contemporaine. Un compte rendu rédigé deux ans plus tard, pour répondre à un contrôle, ne vaut presque rien."
+          ],
+          "visual": {
+            "svg": "assets/svg/cir-eligible.svg",
+            "caption": "Les trois conditions se vérifient ensemble, jamais séparément.",
+            "animate": "reveal"
+          },
+          "callout": {
+            "label": "Le mot à expliquer",
+            "text": "« Assiette » : la base de calcul. Les 30 % s’appliquent dessus — pas sur le chiffre d’affaires, pas sur le budget total du projet.",
+            "emoji": "🎯"
+          },
+          "icon": "balance"
+        },
+        {
+          "type": "sorting",
+          "mode": "categories",
+          "heading": "Dans l’assiette, ou pas",
+          "instructions": "Faites glisser chaque dépense vers sa catégorie — ou sélectionnez-la puis choisissez sa destination au clavier.",
+          "buckets": [
+            {
+              "id": "eligible",
+              "label": "Entre dans l’assiette",
+              "emoji": "✅"
+            },
+            {
+              "id": "hors",
+              "label": "Reste dehors",
+              "emoji": "🚫"
+            }
+          ],
+          "items": [
+            {
+              "text": "Le salaire d’un ingénieur qui teste trois procédés pour lever un verrou technique",
+              "target": "eligible",
+              "feedback": "Du temps passé à lever une incertitude technique : c’est le cœur de l’assiette."
+            },
+            {
+              "text": "La facture d’un laboratoire public mandaté pour réaliser des essais",
+              "target": "eligible",
+              "feedback": "La sous-traitance à un organisme public agréé entre dans l’assiette, dans les limites prévues par les textes."
+            },
+            {
+              "text": "L’amortissement du banc d’essai acheté pour le projet",
+              "target": "eligible",
+              "feedback": "Les équipements affectés aux travaux entrent par leur amortissement, au prorata de leur usage en recherche."
+            },
+            {
+              "text": "Le budget de la campagne publicitaire qui annonce le nouveau produit",
+              "target": "hors",
+              "feedback": "La communication n’a rien de scientifique : elle reste dehors, même quand elle parle du projet."
+            },
+            {
+              "text": "Les 40 jours du commercial qui présente le prototype aux clients",
+              "target": "hors",
+              "feedback": "Vendre le résultat n’est pas chercher. Seul le temps consacré à la recherche compte."
+            },
+            {
+              "text": "Le développement d’un site vitrine avec un outil du marché",
+              "target": "hors",
+              "feedback": "Aucune incertitude technique : la méthode existe et on l’applique. C’est de la production, pas de la recherche."
+            }
+          ],
+          "icon": "layers"
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l2q1",
+            "text": "Un client a rangé dans son assiette les 40 jours passés par son commercial à présenter le prototype. Que faites-vous ?",
+            "options": [
+              "Je les garde : le prototype vient bien de la recherche.",
+              "Je les sors : présenter un résultat n’est pas lever une incertitude.",
+              "Je les garde pour moitié, au prorata du temps passé.",
+              "Je les sors seulement si un contrôle paraît probable."
+            ],
+            "answer": 1,
+            "why": "Seul le temps consacré à lever l’incertitude technique entre dans l’assiette. La démonstration commerciale se situe après la recherche : la conserver fragilise tout le dossier pour un gain minime."
+          },
+          {
+            "id": "l2q2",
+            "text": "Des trois conditions, laquelle fait le plus souvent tomber une dépense lors d’un contrôle ?",
+            "options": [
+              "L’incertitude technique au départ",
+              "La démarche par hypothèses et essais",
+              "La trace écrite produite pendant les travaux",
+              "Le montant minimum de dépenses engagées"
+            ],
+            "answer": 2,
+            "why": "Le fond est en général défendable. Ce qui manque, c’est la trace contemporaine : un document rédigé après coup, pour le contrôle, n’a presque aucune valeur."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Un dossier se construit toute l’année",
+      "objective": "Situer les quatre moments qui font un dossier défendable",
+      "blocks": [
+        {
+          "type": "narrative",
+          "heading": "Le calendrier réel",
+          "body": [
+            "La déclaration se dépose en mai, avec la liasse fiscale. C’est le seul rendez-vous obligatoire, et c’est celui qui trompe le plus de monde : on croit que le dossier se fabrique à ce moment-là.",
+            "Quatre moments comptent, et trois se situent avant mai. Pris un par un, ils demandent peu : une réunion de cadrage en début d’année, une habitude de traçabilité pendant les travaux, un chiffrage à la clôture comptable.",
+            "C’est l’écart entre ces trois moments et la déclaration qui explique la qualité d’un dossier. Reconstitué en avril, il repose sur des souvenirs. Construit au fil de l’eau, il repose sur des documents datés."
+          ],
+          "callout": {
+            "label": "Le réflexe",
+            "text": "La première question à poser à un client n’est pas « combien avez-vous dépensé », mais « qu’est-ce qui a été écrit pendant les travaux ».",
+            "emoji": "💡"
+          },
+          "icon": "calendar"
+        },
+        {
+          "type": "hotspots",
+          "heading": "Les quatre moments d’un dossier",
+          "svg": "assets/svg/cir-process.svg",
+          "hint": "Sélectionnez chaque point du calendrier pour voir ce qui s’y joue.",
+          "points": [
+            {
+              "x": 130,
+              "y": 154,
+              "label": "Janvier — le cadrage",
+              "text": "On liste les projets de l’année et on écrit, en quelques lignes, le verrou technique visé par chacun. Ce document de deux pages donne son sens à tout ce qui suivra.",
+              "emoji": "🗂️"
+            },
+            {
+              "x": 330,
+              "y": 154,
+              "label": "En continu — la trace",
+              "text": "Comptes rendus de réunion, résultats d’essais, feuilles de temps. Le format importe peu : ce qui compte, c’est que ce soit daté et produit pendant les travaux.",
+              "emoji": "✍️"
+            },
+            {
+              "x": 530,
+              "y": 154,
+              "label": "Clôture — le chiffrage",
+              "text": "On rapproche les temps passés, les factures de sous-traitance et les amortissements. L’assiette prend là sa forme définitive.",
+              "emoji": "🧮"
+            },
+            {
+              "x": 700,
+              "y": 154,
+              "label": "Mai — la déclaration",
+              "text": "Le formulaire accompagne la liasse fiscale. Il ne contient que des chiffres : la justification, elle, reste dans l’entreprise, prête pour un éventuel contrôle.",
+              "emoji": "📮"
+            }
+          ],
+          "icon": "route"
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l3q1",
+            "text": "À quel moment se construit l’essentiel de la valeur d’un dossier CIR ?",
+            "options": [
+              "En mai, au moment de déposer la déclaration",
+              "Pendant les travaux, quand la trace se produit naturellement",
+              "Au moment du contrôle, en rédigeant un mémoire technique",
+              "À la clôture comptable, pendant le chiffrage"
+            ],
+            "answer": 1,
+            "why": "La déclaration ne fait que transporter des chiffres, et le chiffrage ne fait que les additionner. Ce qui les rend défendables a été écrit pendant les travaux : c’est exactement ce que le contrôle ira chercher."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l4",
+      "title": "Ce qui fait tomber un dossier",
+      "objective": "Reconnaître les pièges les plus fréquents et savoir quoi répondre au client",
+      "blocks": [
+        {
+          "type": "slider-sim",
+          "heading": "L’effet de la traçabilité",
+          "intro": "Déplacez le curseur : la part de travaux tracés au fil de l’eau change tout le reste du dossier.",
+          "param": {
+            "label": "Part des travaux tracés pendant l’année",
+            "min": 0,
+            "max": 100,
+            "step": 10,
+            "unit": " %",
+            "default": 30
+          },
+          "stages": [
+            {
+              "upTo": 33,
+              "visualState": "low",
+              "gauge": 20,
+              "readouts": {
+                "Assiette défendable": "environ un quart du montant déclaré",
+                "En cas de contrôle": "redressement quasi certain",
+                "Temps passé à se justifier": "plusieurs semaines, pour un résultat faible"
+              }
+            },
+            {
+              "upTo": 66,
+              "visualState": "mid",
+              "gauge": 55,
+              "readouts": {
+                "Assiette défendable": "environ 60 % du montant déclaré",
+                "En cas de contrôle": "discussion longue, issue incertaine",
+                "Temps passé à se justifier": "deux à trois semaines"
+              }
+            },
+            {
+              "upTo": 100,
+              "visualState": "high",
+              "gauge": 92,
+              "readouts": {
+                "Assiette défendable": "la quasi-totalité du montant déclaré",
+                "En cas de contrôle": "échange court, les pièces sont déjà prêtes",
+                "Temps passé à se justifier": "deux à trois jours"
+              }
+            }
+          ],
+          "svg": "assets/svg/cir-sim.svg",
+          "icon": "chart"
+        },
+        {
+          "type": "branching",
+          "heading": "Le projet réel sans aucune trace",
+          "situation": "Votre client a passé neuf mois sur un procédé de recyclage qui a échoué. Il n’existe aucun compte rendu : l’équipe travaillait, personne n’écrivait. Il veut déclarer 180 000 euros de dépenses et vous demande de rédiger le mémoire technique à sa place.",
+          "choices": [
+            {
+              "label": "Je rédige le mémoire à partir de leurs souvenirs : le projet est réel, après tout.",
+              "quality": "wrong",
+              "outcome": "Le document sort d’un entretien, pas des travaux. En contrôle, l’administration compare les dates : un mémoire écrit aujourd’hui pour des travaux d’il y a deux ans ne prouve rien. Le client perd la somme et paie des intérêts de retard.",
+              "emoji": "✍️"
+            },
+            {
+              "label": "Je refuse le projet et je passe au suivant.",
+              "quality": "risky",
+              "outcome": "Rien à défendre, donc rien à perdre — mais le client repart avec le même problème pour l’an prochain. Vous protégez le dossier de cette année et vous perdez les trois suivants.",
+              "emoji": "🚪"
+            },
+            {
+              "label": "Je cherche les traces indirectes, puis j’installe une habitude pour l’an prochain.",
+              "quality": "good",
+              "outcome": "Mails, tickets, versions de code, commandes de matières, comptes rendus d’essais fournisseurs : il reste presque toujours quelque chose de daté. On déclare ce qui tient, on écarte le reste, et on met en place dix minutes d’écriture par semaine pour l’exercice suivant.",
+              "emoji": "🔍"
+            }
+          ],
+          "debrief": "L’échec d’un projet n’a jamais gêné le CIR — il confirme même l’incertitude de départ. Ce qui pose problème, c’est l’absence de trace datée. Un consultant utile ne fabrique pas la preuve : il aide à la produire au bon moment.",
+          "icon": "warning"
+        },
+        {
+          "type": "keypoints",
+          "heading": "Les trois pièges",
+          "points": [
+            {
+              "text": "Croire qu’un projet qui échoue n’est pas déclarable : c’est faux, l’échec prouve l’incertitude.",
+              "emoji": "🧪"
+            },
+            {
+              "text": "Fabriquer la preuve après coup : elle se repère aux dates et coûte plus qu’elle ne rapporte.",
+              "emoji": "📆"
+            },
+            {
+              "text": "Confondre difficulté et recherche : un développement long mais balisé reste hors assiette.",
+              "emoji": "🧱"
+            }
+          ],
+          "icon": "warning"
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l4q1",
+            "text": "Un client s’inquiète : son projet de recyclage a échoué, il pense ne pas pouvoir le déclarer. Que lui dites-vous ?",
+            "options": [
+              "Il a raison : seuls les projets aboutis sont éligibles.",
+              "L’échec ne gêne pas — il confirme même l’incertitude technique de départ.",
+              "Il peut déclarer la moitié des dépenses engagées.",
+              "Il doit attendre qu’une suite du projet aboutisse pour déclarer."
+            ],
+            "answer": 1,
+            "why": "Le CIR finance la démarche, pas le résultat. Un projet qui échoue démontre qu’il y avait bien une incertitude au départ. C’est l’absence de trace, jamais l’échec, qui fait tomber un dossier."
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "takeaways": [
+      "Le CIR rembourse 30 % des dépenses de recherche déjà engagées : c’est un droit, pas une aide à négocier.",
+      "Une dépense entre dans l’assiette si elle finance une incertitude technique, traitée par essais, et laisse une trace datée.",
+      "L’essentiel d’un dossier se joue pendant les travaux, pas en mai au moment de la déclaration.",
+      "Un projet qui échoue reste éligible ; un projet non tracé, non."
+    ],
+    "nextSteps": "Avant votre premier rendez-vous, préparez trois questions : quels verrous techniques l’équipe a rencontrés cette année, ce qui a été écrit pendant les travaux, et qui tient les feuilles de temps. Les réponses vous diront en dix minutes si le dossier tient."
+  }
+}

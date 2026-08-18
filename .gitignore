@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+*.log
+.vite
+
+# Sortie du build du player : régénérée par `npm run build:player`
+public/player/player.js
+public/player/player.css
+
+# Sorties de test
+test-results
+playwright-report
+tsconfig.tsbuildinfo

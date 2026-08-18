@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "9c2b77d4-1e55-4f0a-8a71-6d0e2b4c1a02",
+  "slug": "premier-rendez-vous",
+  "lang": "fr",
+  "title": "Réussir un premier rendez-vous",
+  "subtitle": "Trois questions valent mieux qu’une présentation de trente slides",
+  "audience": "consultant junior",
+  "estimatedMinutes": 5,
+  "createdAt": "2026-08-18T11:20:00.000Z",
+  "tags": [
+    "posture",
+    "relation client",
+    "méthode"
+  ],
+  "sources": [
+    {
+      "type": "prompt",
+      "note": "Module écrit à la main pour illustrer un format court, à trois séquences."
+    }
+  ],
+  "objectives": [
+    "Nommer ce qu’un client attend réellement d’un premier rendez-vous",
+    "Poser les trois questions qui cadrent un dossier en dix minutes",
+    "Réagir sans se griller quand un client survend son projet"
+  ],
+  "assets": {
+    "assets/svg/rdv-hero.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Un consultant qui écoute avant de proposer\">\n  <defs>\n    <linearGradient id=\"rdvPanel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".9\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".3\"/>\n    </linearGradient>\n  </defs>\n  <g>\n    <rect x=\"60\" y=\"60\" width=\"290\" height=\"180\" rx=\"18\" fill=\"url(#rdvPanel)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <circle cx=\"130\" cy=\"118\" r=\"22\" fill=\"none\" stroke=\"#a7bacb\" stroke-width=\"2\"/>\n    <path d=\"M104 178a26 26 0 0 1 52 0\" fill=\"none\" stroke=\"#a7bacb\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n    <text x=\"205\" y=\"112\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"15\" font-weight=\"600\">Le client</text>\n    <path d=\"M186 138h120M186 158h96M186 178h130\" stroke=\"#6c8296\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n  <g>\n    <path d=\"M370 150h70\" stroke=\"#FF6633\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"10 8\"/>\n    <path d=\"M462 150h-70\" stroke=\"#FF6633\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"10 8\"/>\n    <circle cx=\"416\" cy=\"150\" r=\"16\" fill=\"none\" stroke=\"#FF6633\" stroke-width=\"2\"/>\n    <circle cx=\"416\" cy=\"150\" r=\"5\" fill=\"#FF6633\"/>\n  </g>\n  <g>\n    <rect x=\"482\" y=\"60\" width=\"258\" height=\"180\" rx=\"18\" fill=\"url(#rdvPanel)\" stroke=\"#FF6633\" stroke-opacity=\".5\"/>\n    <text x=\"611\" y=\"112\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\" letter-spacing=\"1\">TROIS QUESTIONS</text>\n    <circle cx=\"530\" cy=\"150\" r=\"13\" fill=\"none\" stroke=\"#eaf1f7\" stroke-width=\"2\"/>\n    <text x=\"530\" y=\"155\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"12\">1</text>\n    <circle cx=\"611\" cy=\"150\" r=\"13\" fill=\"none\" stroke=\"#eaf1f7\" stroke-width=\"2\"/>\n    <text x=\"611\" y=\"155\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"12\">2</text>\n    <circle cx=\"692\" cy=\"150\" r=\"13\" fill=\"none\" stroke=\"#eaf1f7\" stroke-width=\"2\"/>\n    <text x=\"692\" y=\"155\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"12\">3</text>\n    <text x=\"611\" y=\"200\" text-anchor=\"middle\" fill=\"#a7bacb\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">et le rendez-vous est cadré</text>\n  </g>\n</svg>",
+    "assets/svg/rdv-questions.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Les trois questions qui cadrent un premier rendez-vous\">\n  <defs>\n    <linearGradient id=\"qCard\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".85\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".3\"/>\n    </linearGradient>\n  </defs>\n  <path d=\"M140 210 Q 400 60 660 210\" fill=\"none\" stroke=\"#FFFFFF\" stroke-opacity=\".14\" stroke-width=\"2\" stroke-dasharray=\"6 8\"/>\n  <g>\n    <rect x=\"60\" y=\"185\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <text x=\"140\" y=\"228\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">Le contexte</text>\n  </g>\n  <g>\n    <rect x=\"320\" y=\"70\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FF6633\" stroke-opacity=\".5\"/>\n    <text x=\"400\" y=\"113\" text-anchor=\"middle\" fill=\"#FF6633\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">Le verrou</text>\n  </g>\n  <g>\n    <rect x=\"580\" y=\"185\" width=\"160\" height=\"70\" rx=\"14\" fill=\"url(#qCard)\" stroke=\"#FFFFFF\" stroke-opacity=\".14\"/>\n    <text x=\"660\" y=\"228\" text-anchor=\"middle\" fill=\"#eaf1f7\" font-family=\"Montserrat, Arial\" font-size=\"14\" font-weight=\"600\">La trace</text>\n  </g>\n</svg>"
+  },
+  "theme": {
+    "palette": "leyton-immersive",
+    "accentHue": "orange"
+  },
+  "loops": [
+    {
+      "id": "l1",
+      "title": "Ce que le client attend vraiment",
+      "objective": "Remplacer le réflexe « présenter » par le réflexe « comprendre »",
+      "blocks": [
+        {
+          "type": "hero",
+          "icon": "people",
+          "title": "Réussir un premier rendez-vous",
+          "tagline": "Vous n’avez pas été invité pour présenter le cabinet. Vous avez été invité parce que quelqu’un se demande si son projet vaut un dossier. Voici comment le savoir en dix minutes.",
+          "figures": [
+            {
+              "value": "10 min",
+              "label": "pour savoir si un dossier tient",
+              "icon": "clock"
+            },
+            {
+              "value": "3",
+              "label": "questions suffisent à cadrer l’essentiel",
+              "icon": "target"
+            },
+            {
+              "value": "0",
+              "label": "slide de présentation nécessaire",
+              "icon": "document"
+            }
+          ],
+          "visual": {
+            "svg": "assets/svg/rdv-hero.svg",
+            "caption": "On écoute d’abord, on propose ensuite.",
+            "animate": "reveal"
+          }
+        },
+        {
+          "type": "narrative",
+          "icon": "compass",
+          "heading": "Le client ne teste pas votre expertise",
+          "body": [
+            "Dans un premier rendez-vous, le client ne cherche pas à savoir si vous connaissez le dispositif. Il le suppose. Ce qu’il veut savoir, c’est si vous avez compris son entreprise, et si vous allez lui faire perdre du temps.",
+            "Le piège classique est de dérouler une présentation. Trente minutes plus tard, vous savez tout de votre offre et rien de son projet. Le client, lui, n’a rien appris qu’il ne pouvait lire sur le site du cabinet.",
+            "L’inverse fonctionne mieux : cinq minutes de cadre, puis des questions. Vous repartez avec de quoi juger le dossier, et le client repart avec le sentiment d’avoir été écouté. Les deux comptent."
+          ],
+          "callout": {
+            "label": "À retenir",
+            "emoji": "👂",
+            "text": "Un premier rendez-vous réussi est un rendez-vous où vous avez parlé moins longtemps que le client."
+          }
+        },
+        {
+          "type": "keypoints",
+          "icon": "lightbulb",
+          "heading": "Trois réflexes",
+          "points": [
+            {
+              "text": "Annoncer le cadre en deux phrases, puis se taire.",
+              "emoji": "🕐"
+            },
+            {
+              "text": "Poser des questions ouvertes : « racontez-moi » plutôt que « avez-vous ».",
+              "emoji": "💬"
+            },
+            {
+              "text": "Noter les mots exacts du client : ils serviront au dossier.",
+              "emoji": "📝"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l1q1",
+            "text": "Un client vous reçoit pour la première fois. Par quoi commencez-vous ?",
+            "options": [
+              "Une présentation du cabinet et de ses références",
+              "Deux phrases de cadre, puis des questions ouvertes sur son projet",
+              "Un questionnaire écrit à remplir ensemble",
+              "Un chiffrage rapide du gain potentiel"
+            ],
+            "answer": 1,
+            "why": "Le client suppose déjà votre expertise. Ce qu’il attend, c’est que vous compreniez son projet — et vous, vous avez besoin de matière pour juger si le dossier tient."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Les trois questions qui cadrent tout",
+      "objective": "Obtenir en dix minutes de quoi décider si un dossier est défendable",
+      "blocks": [
+        {
+          "type": "narrative",
+          "icon": "target",
+          "heading": "Trois questions, dans cet ordre",
+          "body": [
+            "Le contexte d’abord : que fabrique cette entreprise, pour qui, et qu’a-t-elle tenté de nouveau cette année. Vous cherchez le récit, pas les chiffres.",
+            "Le verrou ensuite : sur quoi l’équipe a-t-elle buté. C’est la question la plus utile de tout l’entretien. Si personne ne sait répondre, le dossier est probablement une opération de production, pas de recherche.",
+            "La trace enfin : qu’est-ce qui a été écrit pendant les travaux, et par qui. Une réponse floue ici ne disqualifie pas le projet, mais elle change entièrement le travail à prévoir."
+          ],
+          "visual": {
+            "svg": "assets/svg/rdv-questions.svg",
+            "caption": "Contexte, verrou, trace : l’ordre compte autant que les questions.",
+            "animate": "reveal"
+          }
+        },
+        {
+          "type": "hotspots",
+          "icon": "route",
+          "heading": "Ce que chaque question révèle",
+          "svg": "assets/svg/rdv-questions.svg",
+          "hint": "Sélectionnez chaque étape pour voir ce qu’elle vous apprend.",
+          "points": [
+            {
+              "x": 140,
+              "y": 220,
+              "emoji": "🏭",
+              "label": "Le contexte",
+              "text": "Vous apprenez le métier, le vocabulaire maison et l’ordre de grandeur. C’est aussi le moment où le client se détend : on lui demande de parler de ce qu’il connaît le mieux."
+            },
+            {
+              "x": 400,
+              "y": 105,
+              "emoji": "🔒",
+              "label": "Le verrou",
+              "text": "« Sur quoi avez-vous buté ? » Une réponse précise — un matériau qui casse, un temps de calcul qui explose — vaut trois pages de plaquette. Une réponse vague est déjà une réponse."
+            },
+            {
+              "x": 660,
+              "y": 220,
+              "emoji": "📂",
+              "label": "La trace",
+              "text": "Comptes rendus, tickets, feuilles de temps : vous mesurez ici le travail à prévoir. Un projet solide sans trace demande six mois d’habitude à installer, pas une nuit de rédaction."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l2q1",
+            "text": "Quelle question apprend le plus sur l’éligibilité réelle d’un projet ?",
+            "options": [
+              "Combien avez-vous dépensé cette année ?",
+              "Sur quoi vos équipes ont-elles buté ?",
+              "Qui sont vos principaux concurrents ?",
+              "Avez-vous déjà déclaré par le passé ?"
+            ],
+            "answer": 1,
+            "why": "Le verrou technique est ce qui distingue la recherche de la production. Les montants viendront ensuite : ils ne servent à rien tant qu’on ne sait pas ce qu’ils financent."
+          },
+          {
+            "id": "l2q2",
+            "text": "Le client répond « on n’a rien écrit, on travaillait ». Que notez-vous ?",
+            "options": [
+              "Le projet n’est pas éligible, on arrête là",
+              "Le fond peut tenir, mais le travail à prévoir change complètement",
+              "Il suffira de rédiger un mémoire technique en fin d’année",
+              "C’est sans importance : la trace n’est demandée qu’en cas de contrôle"
+            ],
+            "answer": 1,
+            "why": "L’absence de trace ne dit rien du fond du projet. Elle dit que le travail portera d’abord sur l’habitude d’écrire — et cela se décide dès le premier rendez-vous."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l3",
+      "title": "Quand le client survend",
+      "objective": "Garder la relation tout en ramenant le dossier au réel",
+      "blocks": [
+        {
+          "type": "branching",
+          "icon": "warning",
+          "heading": "« Tout ce qu’on fait est innovant »",
+          "situation": "Le dirigeant vous annonce que l’intégralité de son équipe de douze développeurs travaille sur de la recherche, toute l’année. En creusant deux minutes, vous comprenez que l’essentiel du temps part dans la maintenance d’un logiciel existant et l’intégration de briques du marché.",
+          "choices": [
+            {
+              "label": "J’acquiesce et je chiffrerai plus tard, au calme.",
+              "quality": "risky",
+              "emoji": "🤐",
+              "outcome": "Vous évitez le malaise du moment, mais vous créez une attente. Trois semaines plus tard, annoncer une assiette divisée par quatre sera bien plus violent — et cette fois, sans le dirigeant en face pour comprendre pourquoi."
+            },
+            {
+              "label": "Je le corrige tout de suite : ce n’est pas de la recherche.",
+              "quality": "wrong",
+              "emoji": "⛔",
+              "outcome": "Vous avez raison sur le fond et vous perdez la salle. Personne n’aime s’entendre dire que son travail n’est pas ce qu’il croit, surtout devant son équipe, surtout par quelqu’un qui découvre l’entreprise."
+            },
+            {
+              "label": "Je demande de me raconter la journée type d’un développeur.",
+              "quality": "good",
+              "emoji": "🔍",
+              "outcome": "Le tri se fait tout seul, avec ses mots à lui. « Lundi, mise en production ; mardi, un bug client ; mercredi, on a testé trois approches pour le moteur de calcul. » Vous tenez votre périmètre, et c’est lui qui l’a posé."
+            }
+          ],
+          "debrief": "Ramener un dossier au réel n’oblige jamais à contredire quelqu’un. Il suffit de faire décrire le concret : le concret trie tout seul. C’est aussi la méthode la plus rapide, parce qu’elle évite le débat sur les définitions."
+        },
+        {
+          "type": "keypoints",
+          "icon": "shield",
+          "heading": "Ce qui protège la relation",
+          "points": [
+            {
+              "text": "Faire décrire plutôt que qualifier : le concret trie sans blesser.",
+              "emoji": "🗣️"
+            },
+            {
+              "text": "Annoncer un périmètre restreint tôt vaut mieux qu’une mauvaise nouvelle tardive.",
+              "emoji": "⏱️"
+            },
+            {
+              "text": "Un dossier plus petit et défendable rapporte plus qu’un gros dossier redressé.",
+              "emoji": "⚖️"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l3q1",
+            "text": "Un client surestime largement son périmètre de recherche. Quelle réaction préserve à la fois le dossier et la relation ?",
+            "options": [
+              "Lui expliquer sur-le-champ que ces travaux ne sont pas éligibles",
+              "Lui faire raconter la journée type d’un membre de l’équipe",
+              "Accepter son périmètre et le corriger dans le rapport final",
+              "Demander directement les feuilles de temps de l’année"
+            ],
+            "answer": 1,
+            "why": "Le récit du concret trie sans qu’il faille contredire personne : le client pose lui-même la frontière. C’est plus rapide qu’un débat sur les définitions, et cela laisse la relation intacte."
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "takeaways": [
+      "Un premier rendez-vous sert à comprendre, pas à présenter.",
+      "Trois questions suffisent : le contexte, le verrou technique, la trace écrite.",
+      "Une réponse vague sur le verrou est déjà une information : c’est souvent de la production.",
+      "Face à un périmètre survendu, faire décrire le concret plutôt que corriger."
+    ],
+    "nextSteps": "Avant votre prochain rendez-vous, écrivez vos trois questions sur une feuille et ne préparez rien d’autre. Comparez ce que vous en rapportez avec votre dernier compte rendu : la différence tient rarement à l’expertise, presque toujours au temps de parole."
+  }
+}

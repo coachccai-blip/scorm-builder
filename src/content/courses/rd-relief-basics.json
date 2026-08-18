@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "3e77a1b0-58cf-4f2d-9c14-77b2ee0d5c03",
+  "slug": "rd-relief-basics",
+  "lang": "en",
+  "title": "R&D relief in 6 minutes",
+  "subtitle": "What a junior consultant needs before their first client call",
+  "audience": "junior consultant",
+  "estimatedMinutes": 6,
+  "createdAt": "2026-08-18T12:05:00.000Z",
+  "tags": [
+    "tax",
+    "R&D",
+    "english"
+  ],
+  "sources": [
+    {
+      "type": "prompt",
+      "note": "Hand-written module, kept as the English reference for the player."
+    }
+  ],
+  "objectives": [
+    "Explain in plain words what an R&D relief scheme pays for",
+    "Tell a genuine technical uncertainty from ordinary development work",
+    "Name the one habit that decides whether a claim survives a review"
+  ],
+  "assets": {
+    "assets/svg/rd-hero.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Uncertainty at the start, evidence at the end\">\n  <defs>\n    <linearGradient id=\"rdArc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#ff5f7e\" stop-opacity=\".8\"/>\n      <stop offset=\"0.55\" stop-color=\"#FF6633\"/>\n      <stop offset=\"1\" stop-color=\"#35d39a\"/>\n    </linearGradient>\n    <linearGradient id=\"rdPanel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".85\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".25\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"50\" y=\"50\" width=\"700\" height=\"200\" rx=\"20\" fill=\"url(#rdPanel)\" stroke=\"#FFFFFF\" stroke-opacity=\".12\"/>\n  <path d=\"M110 210 C 250 210 260 90 400 90 S 560 200 690 110\" fill=\"none\" stroke=\"url(#rdArc)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"110\" cy=\"210\" r=\"8\" fill=\"#ff5f7e\"/>\n  <circle cx=\"400\" cy=\"90\" r=\"8\" fill=\"#FF6633\"/>\n  <circle cx=\"690\" cy=\"110\" r=\"8\" fill=\"#35d39a\"/>\n  <g font-family=\"Montserrat, Arial\" font-size=\"13\">\n    <text x=\"110\" y=\"240\" text-anchor=\"middle\" fill=\"#a7bacb\">unknown</text>\n    <text x=\"400\" y=\"72\" text-anchor=\"middle\" fill=\"#a7bacb\">trials</text>\n    <text x=\"690\" y=\"140\" text-anchor=\"middle\" fill=\"#a7bacb\">evidence</text>\n  </g>\n  <text x=\"400\" y=\"272\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">The scheme pays for the attempt, not for the success.</text>\n</svg>"
+  },
+  "theme": {
+    "palette": "leyton-immersive",
+    "accentHue": "orange"
+  },
+  "loops": [
+    {
+      "id": "l1",
+      "title": "What the scheme actually pays for",
+      "objective": "Replace the idea of a reward for success with the idea of a refund for trying",
+      "blocks": [
+        {
+          "type": "hero",
+          "icon": "flask",
+          "title": "R&D relief in 6 minutes",
+          "tagline": "Every company says it innovates. Very few can point to the moment they did not know whether something would work. That moment is what the scheme pays for.",
+          "figures": [
+            {
+              "value": "6 min",
+              "label": "to hold the conversation without jargon",
+              "icon": "clock"
+            },
+            {
+              "value": "3",
+              "label": "tests a project must pass",
+              "icon": "target"
+            },
+            {
+              "value": "0",
+              "label": "credit given for a good idea alone",
+              "icon": "lightbulb"
+            }
+          ],
+          "visual": {
+            "svg": "assets/svg/rd-hero.svg",
+            "caption": "From an open question to written evidence.",
+            "animate": "reveal"
+          }
+        },
+        {
+          "type": "narrative",
+          "icon": "compass",
+          "heading": "A refund for trying, not a prize for winning",
+          "body": [
+            "An R&D relief scheme gives money back on work already done. A company spends on people, materials and subcontractors while trying to resolve something it could not look up. Part of that spend comes back, either against tax due or as cash.",
+            "The order matters. Nobody approves the project in advance. The company decides what to claim, and the tax authority may ask about it years later. Everything difficult about the job follows from that one fact.",
+            "So a failed project is not a problem. A project that succeeded on the first attempt, with no doubt along the way, usually is — because nothing was uncertain, and therefore nothing was research."
+          ],
+          "callout": {
+            "label": "Remember",
+            "emoji": "🔁",
+            "text": "The scheme refunds the attempt. Success is irrelevant; documented uncertainty is everything."
+          }
+        },
+        {
+          "type": "keypoints",
+          "icon": "lightbulb",
+          "heading": "Three sentences to keep",
+          "points": [
+            {
+              "text": "Money comes back on spending already made, not on a plan.",
+              "emoji": "💷"
+            },
+            {
+              "text": "Nobody approves the claim up front — it is checked afterwards.",
+              "emoji": "🕵️"
+            },
+            {
+              "text": "Failure is fine. Certainty at the start is what kills a claim.",
+              "emoji": "🧪"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l1q1",
+            "text": "A client says their project failed, so they assume they cannot claim. What do you tell them?",
+            "options": [
+              "They are right — only completed projects qualify.",
+              "Failure is fine, and it even supports the uncertainty at the start.",
+              "They may claim half of the spend.",
+              "They should wait until a later version of the project succeeds."
+            ],
+            "answer": 1,
+            "why": "The scheme pays for the attempt to resolve something uncertain. A failure demonstrates that the outcome really was in doubt — which is exactly the test the work has to pass."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "title": "Uncertainty, or just hard work",
+      "objective": "Draw the line between research and ordinary development",
+      "blocks": [
+        {
+          "type": "narrative",
+          "icon": "balance",
+          "heading": "Difficult is not the same as uncertain",
+          "body": [
+            "Plenty of work is long, expensive and demanding without being research. Rebuilding a website with a well-known framework is hard work. A competent professional knows how it ends before starting, so it does not qualify.",
+            "The test is simple to state: at the outset, could a competent professional in the field have said how to get there? If yes, it is development. If the honest answer is « we would have to try and see », it is research.",
+            "In practice, one question settles most cases: what did the team get stuck on? A precise answer — a material that kept cracking, a computation that would not finish — is worth more than any brochure."
+          ],
+          "callout": {
+            "label": "The word to explain",
+            "emoji": "🧩",
+            "text": "« Technical uncertainty »: nobody in the field could say in advance whether the approach would work, or how."
+          }
+        },
+        {
+          "type": "sorting",
+          "icon": "layers",
+          "mode": "categories",
+          "heading": "Research, or ordinary work?",
+          "instructions": "Drag each activity into a column — or select it and choose a column with the keyboard.",
+          "buckets": [
+            {
+              "id": "research",
+              "label": "Research",
+              "emoji": "✅"
+            },
+            {
+              "id": "routine",
+              "label": "Ordinary work",
+              "emoji": "🚫"
+            }
+          ],
+          "items": [
+            {
+              "text": "Testing four coating formulas because none of them survives 200 °C",
+              "target": "research",
+              "feedback": "Nobody could say in advance which formula would hold: the outcome was genuinely open."
+            },
+            {
+              "text": "Rewriting a scheduling engine after three approaches failed on real data",
+              "target": "research",
+              "feedback": "The failed attempts are the evidence — they show the answer was not available up front."
+            },
+            {
+              "text": "Building an internal tool with a standard framework, on a tight deadline",
+              "target": "routine",
+              "feedback": "Hard and stressful, but the method exists and a competent professional knows how it ends."
+            },
+            {
+              "text": "Migrating a database to a newer version of the same product",
+              "target": "routine",
+              "feedback": "A documented, supported path exists. Difficulty is not uncertainty."
+            },
+            {
+              "text": "Measuring why a sensor drifts, with no known cause in the literature",
+              "target": "research",
+              "feedback": "The cause is unknown to the field, not only to the team: that is the right test."
+            },
+            {
+              "text": "Translating the product interface into four new languages",
+              "target": "routine",
+              "feedback": "Time-consuming and useful, but there is no technical question to resolve."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l2q1",
+            "text": "Which question best separates research from ordinary development?",
+            "options": [
+              "How much did the project cost?",
+              "Could a competent professional have said in advance how to get there?",
+              "How many people worked on it?",
+              "Was the result launched to customers?"
+            ],
+            "answer": 1,
+            "why": "The test is about knowledge available at the start, not about cost, size or commercial outcome. If the route was known, the work is development."
+          },
+          {
+            "id": "l2q2",
+            "text": "A client insists a demanding six-month migration counts as research. What is your answer?",
+            "options": [
+              "It counts, because it took six months and a large team.",
+              "It counts only if the team met a problem the field could not already solve.",
+              "It never counts, migrations are always excluded by name.",
+              "It counts if the client says it was innovative for them."
+            ],
+            "answer": 1,
+            "why": "Nothing is excluded or included by its label. What matters is whether the team hit a question nobody in the field could answer — that can happen in a migration, and often does not."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l3",
+      "title": "The habit that saves a claim",
+      "objective": "Understand why contemporaneous evidence decides the outcome",
+      "blocks": [
+        {
+          "type": "branching",
+          "icon": "warning",
+          "heading": "Nine months of work, nothing written down",
+          "situation": "A client spent nine months on a recycling process that never worked. There are no notes: the team worked, nobody wrote. They want to claim 180,000 on the spend and ask you to write the technical narrative for them.",
+          "choices": [
+            {
+              "label": "Write it from their recollections — the project was real, after all.",
+              "quality": "wrong",
+              "emoji": "✍️",
+              "outcome": "The document comes from an interview, not from the work. A reviewer compares dates: a narrative written today about work from two years ago proves nothing. The client loses the claim and pays interest on top."
+            },
+            {
+              "label": "Decline the project and move on.",
+              "quality": "risky",
+              "emoji": "🚪",
+              "outcome": "Nothing to defend, so nothing to lose — but the client walks away with the same problem next year. You protect this claim and lose the next three."
+            },
+            {
+              "label": "Look for indirect evidence, then install a habit for next year.",
+              "quality": "good",
+              "emoji": "🔍",
+              "outcome": "Emails, tickets, code history, material orders, supplier test reports: something dated almost always survives. You claim what holds, drop the rest, and set up ten minutes of writing a week for the next period."
+            }
+          ],
+          "debrief": "Evidence created after the fact is worth close to nothing, and it is easy to spot. A useful consultant does not manufacture proof — they help produce it while the work is happening."
+        },
+        {
+          "type": "keypoints",
+          "icon": "document",
+          "heading": "What good evidence looks like",
+          "points": [
+            {
+              "text": "Dated while the work happened — a weekly note beats a year-end report.",
+              "emoji": "📆"
+            },
+            {
+              "text": "Written by the people doing the work, in their own words.",
+              "emoji": "👷"
+            },
+            {
+              "text": "Boring is fine: what failed, what was tried next, what was measured.",
+              "emoji": "📊"
+            }
+          ]
+        }
+      ],
+      "check": {
+        "questions": [
+          {
+            "id": "l3q1",
+            "text": "What makes a claim hold up when it is reviewed years later?",
+            "options": [
+              "A long technical narrative written by a specialist at the end",
+              "Short, dated notes produced by the team while the work happened",
+              "Invoices and payroll records alone",
+              "A letter from the client confirming the work was innovative"
+            ],
+            "answer": 1,
+            "why": "Reviewers look for evidence created at the time, by the people doing the work. A polished narrative written afterwards carries far less weight than a handful of dated, ordinary notes."
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "takeaways": [
+      "R&D relief refunds spending on an attempt to resolve something genuinely uncertain.",
+      "Nobody approves the claim in advance, which is why evidence decides everything.",
+      "Difficult work is not research: the test is what the field already knew at the start.",
+      "Dated notes written during the work are worth more than any narrative written later."
+    ],
+    "nextSteps": "Before your first client call, prepare three questions: what did the team get stuck on this year, what was written down while it happened, and who keeps the time records. Ten minutes of answers will tell you whether a claim is worth building."
+  }
+}
