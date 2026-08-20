@@ -37,7 +37,8 @@ test('les livrables proposent le synopsis et le prompt de vignette', async ({ pa
   await page.goto('#/f/cir-decouverte?onglet=livrables')
   await expect(page.getByRole('heading', { name: /Prompt de vignette/ })).toBeVisible()
   await expect(page.getByRole('heading', { name: /Synopsis du cours/ })).toBeVisible()
-  await expect(page.getByText('#FF6633', { exact: false }).first()).toBeVisible()
+  // Le prompt impose la palette du thème clair, orange d'accent compris.
+  await expect(page.getByText('#C34024', { exact: false }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Objectifs pédagogiques' })).toBeVisible()
 })
 

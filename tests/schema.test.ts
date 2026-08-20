@@ -72,6 +72,75 @@ describe('schéma de course.json', () => {
     expect(parseCourse(course).ok).toBe(false)
   })
 
+  it('accepte un bloc vidéo', () => {
+    const course = clone(reference)
+    const result = parseCourse(course)
+    expect(result.ok).toBe(true)
+    const videos = course.loops.flatMap((l: { blocks: { type: string }[] }) =>
+      l.blocks.filter((b) => b.type === 'video'),
+    )
+    expect(videos.length).toBeGreaterThan(0)
+  })
+
+  it('refuse un identifiant de vidéo qui n’en est pas un', () => {
+    const course = clone(reference)
+    const loop = course.loops.find((l: { blocks: { type: string }[] }) =>
+      l.blocks.some((b) => b.type === 'video'),
+    )
+    loop.blocks.find((b: { type: string }) => b.type === 'video').videoId = 'https://exemple.test/x'
+    expect(parseCourse(course).ok).toBe(false)
+  })
+
+  it('une vidéo ne tient pas lieu de mécanique interactive', () => {
+    const course = clone(reference)
+    // On ne garde qu'un texte et une vidéo : la boucle n'a plus de mécanique.
+    course.loops[3].blocks = [
+      course.loops[2].blocks[0],
+      course.loops[3].blocks.find((b: { type: string }) => b.type === 'video'),
+    ]
+    const result = parseCourse(course)
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.issues.some((i) => i.message.includes('aucun bloc interactif'))).toBe(true)
+    }
+  })
+
+  it('refuse un viewBox de points cliquables mal formé', () => {
+    const course = clone(reference)
+    const block = course.loops[2].blocks.find((b: { type: string }) => b.type === 'hotspots')
+    block.viewBox = '800x300'
+    expect(parseCourse(course).ok).toBe(false)
+  })
+
+  it('accepte une question sans question de confiance', () => {
+    const course = clone(reference)
+    delete course.loops[1].check.questions[0].confidence
+    expect(parseCourse(course).ok).toBe(true)
+  })
+
+  it('n’exige pas de fil narratif, mais l’accepte', () => {
+    const course = clone(reference)
+    delete course.narrativeContext
+    expect(parseCourse(course).ok).toBe(true)
+  })
+
+  it('tolère plusieurs emojis dans un texte : c’est un point de vigilance, pas une erreur', () => {
+    const course = clone(reference)
+    course.summary.takeaways[0] = 'Deux emojis 🧾 dans la même ligne 📝'
+    expect(parseCourse(course).ok).toBe(true)
+  })
+
+  it('initialise la narration absente des cours archivés avant son arrivée', () => {
+    const legacy = clone(reference)
+    delete legacy.audio
+    legacy.theme = { palette: 'immersive-dark', accentHue: 'orange' }
+    const migrated = migrate(legacy) as { audio: unknown; theme: { mode: string; palette: string } }
+    expect(migrated.audio).toEqual({})
+    expect(migrated.theme.mode).toBe('light')
+    expect(migrated.theme.palette).toBe('clair')
+    expect(parseCourse(migrated).ok).toBe(true)
+  })
+
   it('migre un document sans schemaVersion et à l’ancien nom de champ', () => {
     const legacy = clone(reference)
     legacy.modules = legacy.loops

@@ -5,6 +5,7 @@ import { renderBlock, renderQuestion, requiresInteraction, type BlockContext } f
 import { buildScreens, allQuestions, computeScore, isComplete, type Screen } from './screens'
 import { decodeSuspend, encodeSuspend } from './suspend'
 import { ScormBridge } from './scorm'
+import { FAST_RATE, Narrator } from './narration'
 
 interface MountOptions {
   /** Résolution des SVG : référence d'asset → markup. */
@@ -32,6 +33,13 @@ const UI = {
     next_steps: 'Et maintenant',
     question: 'Question',
     of: 'sur',
+    listen: 'Écouter cet écran',
+    stopListening: 'Arrêter la lecture',
+    speed: 'Vitesse de lecture',
+    explore: 'Exploration libre',
+    exploreHint:
+      'Le module est terminé. Vous pouvez rejouer librement les écrans interactifs, sans que cela change quoi que ce soit à votre progression.',
+    profile: 'Votre façon de décider',
   },
   en: {
     prev: 'Back',
@@ -50,6 +58,13 @@ const UI = {
     next_steps: 'What next',
     question: 'Question',
     of: 'of',
+    listen: 'Listen to this screen',
+    stopListening: 'Stop',
+    speed: 'Playback speed',
+    explore: 'Free exploration',
+    exploreHint:
+      'The module is complete. You can replay any interactive screen freely — it changes nothing in your progress.',
+    profile: 'How you decide',
   },
 }
 
@@ -76,6 +91,15 @@ class Player {
   private lockNote!: HTMLElement
   private commitTimer: number | null = null
   private onUnload = () => this.teardown()
+  private narrator = new Narrator()
+  private listenBtn!: HTMLButtonElement
+  private speedBtn!: HTMLButtonElement
+  private gauge: HTMLElement | null = null
+  private gaugeValue: HTMLElement | null = null
+  /** Confiance déclarée avant chaque réponse. Confort de ton, jamais de suivi. */
+  private confidences: (number | null)[] = []
+  /** Qualité du choix retenu dans chaque étude de cas, pour le profil de décision. */
+  private decisions = new Map<string, 'good' | 'risky' | 'wrong'>()
 
   constructor(root: HTMLElement, course: Course, options: MountOptions) {
     this.root = root
@@ -87,6 +111,7 @@ class Player {
     this.t = UI[course.lang] ?? UI.fr
     this.seen = new Array(this.screens.length).fill(false)
     this.answers = new Array(this.questions.length).fill(null)
+    this.confidences = new Array(this.questions.length).fill(null)
 
     this.buildChrome()
     if (this.tracking) this.startScorm()
@@ -97,6 +122,7 @@ class Player {
 
   /** Démontage explicite : sans cela, deux players se disputeraient le clavier. */
   destroy() {
+    this.narrator.stop()
     window.removeEventListener('beforeunload', this.onUnload)
     window.removeEventListener('keydown', this.onKey)
     if (this.commitTimer !== null) window.clearTimeout(this.commitTimer)
@@ -111,9 +137,27 @@ class Player {
 
     this.steps = el('div', { class: 'lp-steps', role: 'presentation' })
     this.counter = el('div', { class: 'lp-counter' })
+
+    // Jauge d'enjeu : la progression racontée plutôt que comptée.
+    const stake = this.course.narrativeContext?.stakeGauge
+    let gaugeNode: HTMLElement | null = null
+    if (stake) {
+      this.gaugeValue = el('b')
+      this.gauge = el('i')
+      gaugeNode = el('div', { class: 'lp-stake', title: stake.label }, [
+        el('span', { class: 'lp-stake-label' }, [
+          document.createTextNode(stake.label),
+          document.createTextNode(' '),
+          this.gaugeValue,
+        ]),
+        el('div', { class: 'lp-stake-bar' }, [this.gauge]),
+      ])
+    }
+
     const head = el('header', { class: 'lp-head' }, [
       el('div', { class: 'lp-mark', 'aria-hidden': 'true' }),
       el('div', { class: 'lp-head-title', text: this.course.title }),
+      gaugeNode,
       this.steps,
       this.counter,
     ])
@@ -130,7 +174,35 @@ class Player {
       else this.go(this.current + 1)
     })
 
+    // Narration : jamais de lecture automatique, toujours un clic explicite.
+    this.listenBtn = el('button', {
+      class: 'lp-btn lp-btn-quiet',
+      type: 'button',
+      text: `🔊 ${this.t.listen}`,
+    })
+    this.listenBtn.addEventListener('click', () => this.toggleNarration())
+
+    this.speedBtn = el('button', {
+      class: 'lp-btn lp-btn-quiet lp-speed',
+      type: 'button',
+      text: '×1',
+      'aria-label': this.t.speed,
+      title: this.t.speed,
+    })
+    this.speedBtn.addEventListener('click', () => {
+      const rate = this.narrator.rate === 1 ? FAST_RATE : 1
+      this.narrator.setRate(rate)
+      this.speedBtn.textContent = rate === 1 ? '×1' : `×${String(FAST_RATE).replace('.', ',')}`
+    })
+
+    this.narrator.subscribe((state) => {
+      this.listenBtn.textContent =
+        state === 'speaking' ? `■ ${this.t.stopListening}` : `🔊 ${this.t.listen}`
+      this.listenBtn.classList.toggle('is-speaking', state === 'speaking')
+    })
+
     const foot = el('footer', { class: 'lp-foot' }, [
+      el('div', { class: 'lp-narration' }, [this.listenBtn, this.speedBtn]),
       this.status,
       this.lockNote,
       this.prevBtn,
@@ -144,6 +216,29 @@ class Player {
     this.root.appendChild(head)
     this.root.appendChild(this.scene)
     this.root.appendChild(foot)
+  }
+
+  /**
+   * Clé d'un écran dans `course.audio` : `<boucle>_<type>_<index>` pour un bloc,
+   * `hero` et `summary` pour les deux écrans particuliers.
+   */
+  private audioKey(index: number): string {
+    const screen = this.screens[index]
+    if (screen.kind === 'summary') return 'summary'
+    if (screen.kind === 'check') return screen.question.id
+    const loop = this.course.loops[screen.loopIndex]
+    if (screen.block.type === 'hero') return 'hero'
+    const position = loop.blocks.indexOf(screen.block)
+    return `${loop.id}_${screen.block.type}_${position}`
+  }
+
+  private toggleNarration() {
+    if (this.narrator.speaking) {
+      this.narrator.stop()
+      return
+    }
+    const src = this.course.audio[this.audioKey(this.current)] ?? null
+    this.narrator.speak(this.scene, this.course.lang, src)
   }
 
   private onKey = (event: KeyboardEvent) => {
@@ -239,6 +334,8 @@ class Player {
   private go(index: number, initial = false) {
     const target = Math.max(0, Math.min(index, this.screens.length - 1))
     if (!initial && target > this.current && !this.canLeave(this.current)) return
+    // Aucune voix ne doit continuer sur l'écran suivant.
+    this.narrator.stop()
     this.current = target
     this.seen[target] = true
     this.render()
@@ -260,6 +357,7 @@ class Player {
         this.updateControls()
       },
       eyebrow,
+      lang: this.course.lang,
       state: this.stateFor(screen.key),
     }
 
@@ -273,6 +371,11 @@ class Player {
         position: `${this.t.question} ${screen.questionIndex + 1} ${this.t.of} ${this.questions.length}`,
         streak: this.streak(),
         answered: done,
+        confidence: this.confidences[screen.questionIndex],
+        onConfidence: (choice) => {
+          this.confidences[screen.questionIndex] = choice
+          this.render()
+        },
         onAnswer: (choice) => {
           this.answers[screen.questionIndex] = choice
           this.reportInteraction(screen.questionIndex, choice)
@@ -289,6 +392,53 @@ class Player {
     // d'un clic pendant toute la durée de l'animation d'entrée.
     this.scene.scrollTo({ top: 0, behavior: 'auto' })
     this.updateControls()
+  }
+
+  /** Qualité des choix réellement faits dans les études de cas du module. */
+  private collectDecisions(): ('good' | 'risky' | 'wrong')[] {
+    this.decisions.clear()
+    this.screens.forEach((screen) => {
+      if (screen.kind !== 'block' || screen.block.type !== 'branching') return
+      const picked = this.blockState.get(screen.key)?.picked
+      if (typeof picked === 'number') {
+        const choice = screen.block.choices[picked]
+        if (choice) this.decisions.set(screen.key, choice.quality)
+      }
+    })
+    return [...this.decisions.values()]
+  }
+
+  /**
+   * Portrait du style de décision. Volontairement valorisant : ce n'est ni une note
+   * ni un jugement, seulement une lecture de la façon dont l'apprenant a tranché.
+   */
+  private decisionProfileText(): string | null {
+    if (this.course.summary.decisionProfile?.enabled === false) return null
+    const picks = this.collectDecisions()
+    if (picks.length === 0) return null
+
+    const good = picks.filter((q) => q === 'good').length
+    const risky = picks.filter((q) => q === 'risky').length
+    const fr = this.course.lang === 'fr'
+
+    if (good === picks.length) {
+      if (picks.length === 1) {
+        return fr
+          ? 'Face à la seule décision réelle du module, vous avez choisi l’option qui tient dans la durée, quitte à ce qu’elle demande plus de travail au départ.'
+          : 'Faced with the one real decision in this module, you chose the option that holds up over time, even though it means more work up front.'
+      }
+      return fr
+        ? 'Vous avez systématiquement cherché l’option qui tient dans la durée, quitte à ce qu’elle demande plus de travail au départ.'
+        : 'You consistently went for the option that holds up over time, even when it meant more work up front.'
+    }
+    if (risky >= good) {
+      return fr
+        ? 'Vous prenez des risques calculés : vous tranchez vite, et vous acceptez d’avoir à défendre votre choix ensuite.'
+        : 'You take calculated risks: you decide quickly, and you accept having to defend that call later.'
+    }
+    return fr
+      ? 'Vous avancez prudemment : vous préférez sécuriser ce qui est solide plutôt que d’élargir un périmètre incertain.'
+      : 'You move carefully: you would rather secure what is solid than widen an uncertain scope.'
   }
 
   private streak(): number {
@@ -330,12 +480,52 @@ class Player {
       )
     }
 
+    const profile = this.decisionProfileText()
+    if (profile) {
+      root.appendChild(
+        el('div', { class: 'lp-profile' }, [
+          el('b', { text: this.t.profile }),
+          el('span', { text: profile }),
+        ]),
+      )
+    }
+
     root.appendChild(
       el('div', { class: 'lp-next' }, [
         el('b', { text: this.t.next_steps }),
         el('span', { text: this.course.summary.nextSteps }),
       ]),
     )
+
+    // Exploration libre : une fois le module terminé, on peut rejouer les écrans
+    // interactifs sans enjeu. Rien n'est renvoyé au LMS à ce stade.
+    if (isComplete(this.seen, this.answers)) {
+      const replayable = this.screens
+        .map((screen, index) => ({ screen, index }))
+        .filter(
+          ({ screen }) =>
+            screen.kind === 'block' &&
+            ['hotspots', 'slider-sim', 'branching', 'sorting', 'video'].includes(screen.block.type),
+        )
+      if (replayable.length) {
+        const list = el('div', { class: 'lp-replay-list' })
+        replayable.forEach(({ screen, index }) => {
+          if (screen.kind !== 'block') return
+          const label = 'heading' in screen.block ? screen.block.heading : this.course.loops[screen.loopIndex].title
+          const button = el('button', { class: 'lp-btn lp-btn-quiet', type: 'button', text: label })
+          button.addEventListener('click', () => this.go(index))
+          list.appendChild(button)
+        })
+        root.appendChild(
+          el('div', { class: 'lp-explore' }, [
+            el('b', { text: this.t.explore }),
+            el('span', { text: this.t.exploreHint }),
+            list,
+          ]),
+        )
+      }
+    }
+
     return root
   }
 
@@ -366,8 +556,21 @@ class Player {
       node.classList.toggle('is-current', i === screen.loopIndex && screen.kind !== 'summary')
     })
 
+    if (this.gauge && this.gaugeValue) {
+      const stake = this.course.narrativeContext?.stakeGauge
+      const start = stake?.startValue ?? 0
+      const max = stake?.maxValue ?? 100
+      // Même source de vérité que la complétion : écrans vus et questions répondues.
+      const total = this.seen.length + this.answers.length
+      const done = this.seen.filter(Boolean).length + this.answers.filter((a) => a !== null).length
+      const value = Math.round(start + ((max - start) * done) / Math.max(1, total))
+      this.gauge.style.width = `${Math.min(100, value)}%`
+      this.gaugeValue.textContent = `${value} %`
+    }
+
     if (isComplete(this.seen, this.answers)) {
       this.status.replaceChildren(el('b', { text: this.t.completed }))
+      this.root.classList.add('is-complete')
     }
   }
 }

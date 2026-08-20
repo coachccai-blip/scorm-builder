@@ -55,29 +55,46 @@ const SCHEMA_DIGEST = `Le fichier doit respecter exactement ce schéma (validé 
   "sources": [{ "type": "prompt" | "pptx" | "pdf", "filename": "...", "pages": 12, "note": "..." }],
   "objectives": ["<3 à 5 objectifs, formulés en verbes d'action>"],
   "assets": { "assets/svg/<nom>.svg": "<markup SVG complet, inline>" },
-  "theme": { "palette": "immersive-dark", "accentHue": "orange" },
+  "audio": {},                                  // narration pré-enregistrée, laisser vide : le player lit l'écran avec la voix du navigateur
+  "theme": { "palette": "clair", "mode": "light", "accentHue": "orange" },
+  "narrativeContext": {                         // fil narratif — fortement recommandé
+    "role": "<le rôle donné au participant dès l'écran d'ouverture>",
+    "stakeGauge": { "label": "<ce qui progresse, ex. Confiance du client>", "startValue": 10, "maxValue": 100 }
+  },
   "loops": [ /* 3 à 4 boucles */ {
     "id": "l1", "title": "...", "objective": "...",
     "blocks": [ /* voir la bibliothèque ci-dessous */ ],
     "check": { "questions": [{
       "id": "l1q1", "text": "...", "options": ["...", "..."],
-      "answer": <indice de la bonne option>, "why": "<explication valable pour la bonne comme pour la mauvaise réponse>"
+      "answer": <indice de la bonne option>, "why": "<explication valable pour la bonne comme pour la mauvaise réponse>",
+      "confidence": {                           // facultatif, ne compte pas dans les 5 questions
+        "enabled": true,
+        "prompt": "Avant de répondre : vous êtes plutôt sûr, ou vous tentez ?",
+        "options": ["Plutôt sûr", "Je tente"]
+      }
     }] }
   } ],
-  "summary": { "takeaways": ["<3 à 5>"], "nextSteps": "..." }
+  "summary": {
+    "takeaways": ["<3 à 5>"],
+    "nextSteps": "...",
+    "decisionProfile": { "enabled": true }      // portrait non jugeant, calculé par le player
+  }
 }
 
 BIBLIOTHÈQUE DE BLOCS — un objet { "type": ..., ... } par écran :
 
 - hero        : { title, tagline, figures:[{value,label,icon?}] (2 à 3), visual? }  — un seul, tout premier écran du module
 - narrative   : { heading, body:[<1 à 3 paragraphes, 90 mots max chacun>], visual?, callout?:{label,text,emoji?} }
-- hotspots    : { heading, svg, hint, points:[{x,y,label,text,emoji?}] (3 à 6) }    — x/y en coordonnées du viewBox
+- hotspots    : { heading, svg, viewBox, hint, points:[{x,y,label,text,emoji?}] (3 à 6) }  — x/y en coordonnées du viewBox
 - slider-sim  : { heading, intro?, param:{label,min,max,step,unit,default},
                   stages:[{upTo,visualState:"low"|"mid"|"high",readouts:{...},gauge:0-100}] (2 à 4), svg? }
 - branching   : { heading, situation, choices:[{label,outcome,quality:"good"|"risky"|"wrong",emoji?}] (2 à 4), debrief }
 - sorting     : { mode:"categories"|"pairs"|"order", heading, instructions,
                   buckets:[{id,label,emoji?}] (2 à 4), items:[{text,target,feedback}] (4 à 8) }
 - keypoints   : { heading, points:[ "texte" | {text,emoji?,icon?} ] (3 à 4) }
+- video       : { heading, provider:"youtube", videoId, caption? }  — uniquement une vidéo déjà
+                référencée dans les sources, jamais une vidéo inventée ; une par boucle au maximum,
+                ni en première ni en dernière position, et elle ne remplace pas la mécanique interactive
 
 Chaque bloc accepte aussi "emoji" (un seul) et "icon" (icône vectorielle du player).
 visual : { "svg": "assets/svg/<nom>.svg", "caption": "...", "animate": "reveal"|"pulse"|"flow"|"none" }
@@ -90,13 +107,17 @@ RÈGLES STRUCTURELLES VÉRIFIÉES AUTOMATIQUEMENT — un manquement fait échoue
 - un seul bloc hero, en tout premier écran ;
 - identifiants de questions uniques ;
 - chaque question doit être répondable à partir du contenu de sa propre boucle ;
-- un emoji au maximum par texte.
+- un emoji au maximum par texte (signalé, non bloquant) ;
+- « viewBox » d'un bloc hotspots identique à celui du SVG référencé, sans quoi les pastilles se déplacent.
 
 ILLUSTRATIONS :
 Les SVG sont écrits inline dans "assets", sous la clé "assets/svg/<nom>.svg", et référencés par ce chemin.
 Contraintes : SVG pur, attribut viewBox obligatoire, aucun <script>, aucune police externe, aucune URL
-externe, moins de 40 Ko. Palette limitée aux tokens du thème : fond #001624 / #002235, bleu #002C49,
-texte #eaf1f7 et #a7bacb, accent #FF6633 (accents seulement), vert #35d39a, rouge #ff5f7e.
+externe, moins de 40 Ko. Le thème est **clair** : les illustrations sont dessinées pour un fond blanc.
+Palette limitée aux tokens du thème : fond #FFFFFF / #F4F7FA, bleu #002C49, textes #0A2A40, #3E5872
+et #54708C, orange d'accent #C34024 (jamais #FF6633 pour du texte ou un trait porteur de sens :
+il ne passe pas le seuil de contraste sur blanc), vert #0F7A57, rouge #C92A50.
+Jamais de trait clair sur fond transparent : il deviendrait invisible.
 Pour un bloc slider-sim, le SVG expose des groupes identifiés #state-low, #state-mid, #state-high
 que le player fait apparaître ou disparaître — pas de morphing de chemin, on bascule entre états dessinés.
 
@@ -111,7 +132,11 @@ const WRITING_RULES = `CONSIGNES DE RÉDACTION — elles comptent autant que le 
 - Pas de « il est important de noter que », pas de « dans le monde d'aujourd'hui », pas d'emphase artificielle.
 - Le module doit pouvoir se lire à voix haute sans que cela sonne comme une brochure.
 - Le feedback des questions a le ton d'un formateur bienveillant : jamais « Faux », jamais de sanction.
-- Un emoji pertinent au maximum par paragraphe ou par élément, et seulement quand il aide à repérer l'idée.`
+- Un emoji pertinent au maximum par paragraphe ou par élément, et seulement quand il aide à repérer l'idée.
+- Le module se lit à voix haute : le player propose un bouton de lecture sur chaque écran, et lit
+  le texte tel qu'il est écrit. Les tournures qui ne passent pas à l'oral sont à éviter.
+- Le fil narratif (narrativeContext.role) est posé au hero, repris dans le débriefing des études de
+  cas et dans la synthèse. C'est un habillage : il ne prend jamais le pas sur la clarté pédagogique.`
 
 export function buildCreationPrompt(brief: CourseBrief): string {
   const slug = brief.slug || slugify(brief.subject) || 'nouvelle-formation'

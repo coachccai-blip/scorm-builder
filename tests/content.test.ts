@@ -41,7 +41,10 @@ describe('formations du dépôt', () => {
       expect(synopsis).toContain(result.course.title)
       expect(synopsis).toContain(result.course.summary.nextSteps)
       const prompt = buildThumbnailPrompt(result.course)
-      expect(prompt).toContain('#FF6633')
+      // Le prompt impose la palette du thème clair.
+      expect(prompt).toContain('#C34024')
+      expect(prompt).toContain('#002C49')
+      expect(prompt).not.toContain('#FF6633')
       expect(prompt).toContain(result.course.title)
       // La consigne interdit explicitement le texte dans l'image.
       expect(prompt.toLowerCase()).toMatch(/aucun texte|no text/)

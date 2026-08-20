@@ -16,13 +16,13 @@ function CourseCard({ entry, onExport }: { entry: Entry; onExport: (slug: string
     <article className="surface surface-hover group flex flex-col overflow-hidden">
       <button
         onClick={open}
-        className="relative block h-44 w-full overflow-hidden border-b border-white/10 bg-gradient-to-br from-brand/60 to-bg text-left"
+        className="relative block h-44 w-full overflow-hidden border-b border-brand/10 bg-gradient-to-br from-bg-2 to-white text-left"
         aria-label={`Ouvrir ${course.title}`}
       >
         <div className="absolute inset-0 transition duration-500 group-hover:scale-[1.04]">
           <Thumbnail svg={thumb} accent={course.slug} />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-bg/95 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/95 to-transparent" />
         <div className="absolute left-4 top-4 flex gap-1.5">
           <Chip tone="accent">{course.lang === 'fr' ? 'FR' : 'EN'}</Chip>
           {origin !== 'repo' && (
@@ -35,7 +35,7 @@ function CourseCard({ entry, onExport }: { entry: Entry; onExport: (slug: string
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-title text-[16.5px] font-semibold leading-snug text-ink">
-          <button onClick={open} className="text-left transition hover:text-accent">
+          <button onClick={open} className="text-left transition hover:text-accent-ink-ink">
             {course.title}
           </button>
         </h3>
@@ -120,7 +120,7 @@ function ImportModal({ open, onClose }: { open: boolean; onClose: () => void }) 
   return (
     <Modal open={open} onClose={onClose} title="Importer une formation" wide>
       <p className="mb-4 text-[13.5px] leading-relaxed text-ink-2">
-        Collez ici le <code className="text-accent">course.json</code> produit par Claude Code, ou
+        Collez ici le <code className="text-accent-ink">course.json</code> produit par Claude Code, ou
         déposez le fichier. Il est validé avant d’entrer dans la galerie — s’il ne respecte pas le
         schéma, vous verrez exactement ce qui cloche.
       </p>
@@ -139,7 +139,7 @@ function ImportModal({ open, onClose }: { open: boolean; onClose: () => void }) 
               apply(text)
             }}
           />
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 font-title text-[13.5px] font-semibold text-ink-2 transition hover:bg-white/[.07] hover:text-ink">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand/10 px-5 py-2.5 font-title text-[13.5px] font-semibold text-ink-2 transition hover:bg-brand/[.06] hover:text-ink">
             <Icon name="upload" size={17} />
             Choisir un fichier
           </span>
@@ -220,8 +220,8 @@ export function Gallery({ entries }: { entries: Entry[] }) {
   return (
     <div>
       <section className="mb-9">
-        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent">
-          <span className="h-px w-6 bg-accent" />
+        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent-ink">
+          <span className="h-px w-6 bg-accent-ink" />
           Micro-elearning SCORM 1.2
         </p>
         <h1 className="max-w-3xl font-title text-[clamp(30px,5vw,46px)] font-bold leading-[1.08] tracking-tight text-ink">
@@ -254,13 +254,13 @@ export function Gallery({ entries }: { entries: Entry[] }) {
           />
         </div>
 
-        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[.03] p-1">
+        <div className="flex items-center gap-1 rounded-full border border-brand/10 bg-brand/[.03] p-1">
           {(['all', 'fr', 'en'] as const).map((value) => (
             <button
               key={value}
               onClick={() => setLang(value)}
               className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                lang === value ? 'bg-accent text-white' : 'text-ink-3 hover:text-ink'
+                lang === value ? 'bg-accent-ink text-white' : 'text-ink-3 hover:text-ink'
               }`}
             >
               {value === 'all' ? 'Toutes' : value.toUpperCase()}
@@ -283,7 +283,7 @@ export function Gallery({ entries }: { entries: Entry[] }) {
       )}
 
       {busy && (
-        <div className="mb-6 rounded-xl border border-accent/30 bg-accent/[.07] p-4 text-[13px] text-ink-2">
+        <div className="mb-6 rounded-xl border border-accent-ink/30 bg-accent/[.07] p-4 text-[13px] text-ink-2">
           Construction du paquet SCORM de <strong className="text-ink">{busy}</strong>…
         </div>
       )}
@@ -309,7 +309,7 @@ export function Gallery({ entries }: { entries: Entry[] }) {
           <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-ink-3">
             Décrivez le sujet : l’atelier écrit la consigne complète — schéma, règles structurelles,
             consignes de rédaction — que Claude Code exécutera pour déposer le nouveau
-            <code className="mx-1 text-accent">course.json</code> dans le dépôt.
+            <code className="mx-1 text-accent-ink">course.json</code> dans le dépôt.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -181,6 +181,18 @@ function BlockFields({
           )}
         </div>
       )
+    case 'video':
+      return (
+        <div className="space-y-4">
+          {field('Titre de l’écran', ['heading'])}
+          {field('Légende', ['caption'], 2)}
+          {field('Identifiant de la vidéo', ['videoId'])}
+          <p className="rounded-xl border border-accent-ink/25 bg-accent/[.06] px-4 py-3 text-[12.5px] leading-relaxed text-ink-2">
+            Cet écran charge une vidéo depuis un service externe : c’est la seule
+            ressource distante autorisée dans un paquet, et il lui faut un accès internet.
+          </p>
+        </div>
+      )
   }
 }
 
@@ -208,7 +220,7 @@ function QuestionFields({
           <div className="flex-1">{field(`Option ${'ABCD'[i]}`, ['options', i], 2)}</div>
           <span
             className={`mb-2.5 shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold ${
-              question.answer === i ? 'border-ok/50 bg-ok/10 text-ok' : 'border-white/10 text-ink-3'
+              question.answer === i ? 'border-ok/50 bg-ok/10 text-ok' : 'border-brand/10 text-ink-3'
             }`}
           >
             {question.answer === i ? 'bonne réponse' : '—'}
@@ -216,6 +228,16 @@ function QuestionFields({
         </div>
       ))}
       {field('Explication (bonne comme mauvaise réponse)', ['why'], 3)}
+      {question.confidence && (
+        <div className="surface space-y-3 p-4">
+          <p className="label mb-0">Question de confiance</p>
+          {field('Formulation', ['confidence', 'prompt'], 2)}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {field('Réponse 1', ['confidence', 'options', 0])}
+            {field('Réponse 2', ['confidence', 'options', 1])}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -255,14 +277,14 @@ export function Editor({
     <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
       {/* --- arborescence des blocs */}
       <aside className="surface h-fit overflow-hidden lg:sticky lg:top-24">
-        <div className="border-b border-white/10 px-4 py-3">
+        <div className="border-b border-brand/10 px-4 py-3">
           <p className="label mb-0">Arborescence</p>
         </div>
         <div className="max-h-[62vh] overflow-y-auto p-2">
           {course.loops.map((loop, li) => (
             <div key={loop.id} className="mb-2">
               <p className="px-2.5 py-2 font-title text-[12.5px] font-semibold text-ink-2">
-                <span className="mr-2 text-accent">{li + 1}</span>
+                <span className="mr-2 text-accent-ink">{li + 1}</span>
                 {loop.title}
               </p>
               <ul className="space-y-0.5">
@@ -274,7 +296,7 @@ export function Editor({
                       <button
                         onClick={() => setSelection({ kind: 'block', loop: li, block: bi })}
                         className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] transition ${
-                          active ? 'bg-accent/15 text-accent' : 'text-ink-3 hover:bg-white/5 hover:text-ink-2'
+                          active ? 'bg-accent/15 text-accent-ink-ink' : 'text-ink-3 hover:bg-brand/[.05] hover:text-ink-2'
                         }`}
                       >
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-60" />
@@ -291,7 +313,7 @@ export function Editor({
                       <button
                         onClick={() => setSelection({ kind: 'question', loop: li, question: qi })}
                         className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] transition ${
-                          active ? 'bg-accent/15 text-accent' : 'text-ink-3 hover:bg-white/5 hover:text-ink-2'
+                          active ? 'bg-accent/15 text-accent-ink-ink' : 'text-ink-3 hover:bg-brand/[.05] hover:text-ink-2'
                         }`}
                       >
                         <Icon name="check" size={13} />
@@ -387,7 +409,7 @@ export function Editor({
       <Modal open={askOpen} onClose={() => setAskOpen(false)} title="Consigne pour Claude Code" wide>
         <p className="mb-4 text-[13.5px] leading-relaxed text-ink-2">
           Collez ce texte dans Claude Code, à la racine du dépôt. Il modifiera
-          <code className="mx-1 text-accent">src/content/courses/{course.slug}.json</code>
+          <code className="mx-1 text-accent-ink">src/content/courses/{course.slug}.json</code>
           puis relancera les tests.
         </p>
         <CodeBlock text={buildModificationPrompt(course, request)} maxHeight={460} />

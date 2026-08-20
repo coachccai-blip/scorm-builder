@@ -48,15 +48,15 @@ ${keyFigure.value ? `Chiffre marquant du module : ${keyFigure.value} — ${keyFi
 STYLE
 Illustration vectorielle géométrique, épurée, éditoriale — pas de photo, pas de rendu 3D,
 pas de personnage réaliste. Formes simples, larges aplats, quelques traits fins.
-Ambiance sombre et immersive, profondeur donnée par des dégradés bleus très doux.
+Ambiance claire et aérée, fond blanc ou blanc cassé, profondeur donnée par des aplats bleus très doux.
 Registre : sérieux, moderne, professionnel. Aucun effet « intelligence artificielle »,
 aucun néon, aucun circuit imprimé, aucun cerveau stylisé.
 
 COULEURS (à respecter strictement)
-Fond bleu nuit #001624 vers #002235. Bleu principal #002C49 dominant.
-Orange #FF6633 en accent seulement, sur 10 % de la surface au maximum,
+Fond blanc #FFFFFF à #F4F7FA. Bleu principal #002C49 dominant.
+Orange #C34024 en accent seulement, sur 10 % de la surface au maximum,
 pour souligner un élément secondaire — jamais comme couleur dominante.
-Traits et textes clairs #eaf1f7 et #a7bacb.
+Traits et textes foncés #0A2A40 et #3E5872, pour rester lisibles sur clair.
 
 CADRAGE
 Format 16:9, composition horizontale, sujet décentré vers la gauche,
@@ -80,15 +80,15 @@ ${keyFigure.value ? `Headline figure: ${keyFigure.value} — ${keyFigure.label}.
 STYLE
 Geometric vector illustration, clean, editorial — no photography, no 3D render,
 no realistic characters. Simple shapes, broad flat areas, a few fine lines.
-Dark, immersive mood; depth from very soft blue gradients.
+Light, airy mood on a white background; depth from very soft blue washes.
 Tone: serious, modern, professional. No "AI" clichés, no neon,
 no circuit boards, no stylised brains.
 
 COLOURS (strict)
-Night-blue background #001624 to #002235. Main blue #002C49 dominant.
-Orange #FF6633 as an accent only, at most 10% of the surface, highlighting a
+White background #FFFFFF to #F4F7FA. Main blue #002C49 dominant.
+Orange #C34024 as an accent only, at most 10% of the surface, highlighting a
 secondary element — never the dominant colour.
-Light strokes and text tones #eaf1f7 and #a7bacb.
+Dark strokes and text tones #0A2A40 and #3E5872, so they stay legible on light.
 
 FRAMING
 16:9, horizontal composition, subject offset to the left,

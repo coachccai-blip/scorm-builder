@@ -21,7 +21,7 @@ function Markdown({ source }: { source: string }) {
           )
         if (text.startsWith('## '))
           return (
-            <h3 key={i} className="pt-3 font-title text-[16px] font-semibold text-accent">
+            <h3 key={i} className="pt-3 font-title text-[16px] font-semibold text-accent-ink">
               {text.slice(3)}
             </h3>
           )
@@ -31,13 +31,13 @@ function Markdown({ source }: { source: string }) {
               {text.slice(2)}
             </h2>
           )
-        if (text === '---') return <hr key={i} className="border-white/10" />
+        if (text === '---') return <hr key={i} className="border-brand/10" />
         if (text.startsWith('- '))
           return (
             <ul key={i} className="space-y-1.5">
               {text.split('\n').map((line, j) => (
                 <li key={j} className="flex gap-2.5 text-[13.5px] leading-relaxed text-ink-2">
-                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" />
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-ink/70" />
                   <span>{line.replace(/^-\s*/, '')}</span>
                 </li>
               ))}
@@ -74,9 +74,9 @@ export function Deliverables({ course }: { course: Course }) {
       {/* ---------------------------------------------------- vignette */}
       <section className="surface overflow-hidden">
         <div className="grid gap-0 lg:grid-cols-[340px_1fr]">
-          <div className="relative min-h-[220px] border-b border-white/10 bg-gradient-to-br from-brand/60 to-bg lg:border-b-0 lg:border-r">
+          <div className="relative min-h-[220px] border-b border-brand/10 bg-gradient-to-br from-bg-2 to-white lg:border-b-0 lg:border-r">
             <Thumbnail svg={thumb} accent={course.slug} fill={false} className="p-4" />
-            <span className="absolute bottom-3 left-3 rounded-full bg-bg/80 px-2.5 py-1 text-[10.5px] text-ink-3 backdrop-blur">
+            <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-2.5 py-1 text-[10.5px] text-ink-3 backdrop-blur">
               vignette provisoire — l’illustration d’ouverture du module
             </span>
           </div>
@@ -116,7 +116,7 @@ export function Deliverables({ course }: { course: Course }) {
             </SectionTitle>
           </div>
           <div className="flex flex-wrap gap-2">
-            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[.03] p-1">
+            <div className="flex items-center gap-1 rounded-full border border-brand/10 bg-brand/[.03] p-1">
               {[
                 { key: true, label: 'Lu' },
                 { key: false, label: 'Markdown' },
@@ -125,7 +125,7 @@ export function Deliverables({ course }: { course: Course }) {
                   key={String(mode.key)}
                   onClick={() => setRendered(mode.key)}
                   className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition ${
-                    rendered === mode.key ? 'bg-accent text-white' : 'text-ink-3 hover:text-ink'
+                    rendered === mode.key ? 'bg-accent-ink text-white' : 'text-ink-3 hover:text-ink'
                   }`}
                 >
                   {mode.label}
@@ -143,7 +143,7 @@ export function Deliverables({ course }: { course: Course }) {
         </div>
 
         {rendered ? (
-          <div className="rounded-xl border border-white/10 bg-bg-2/50 p-6">
+          <div className="rounded-xl border border-brand/10 bg-bg-2 p-6">
             <Markdown source={synopsis} />
           </div>
         ) : (
@@ -157,7 +157,7 @@ export function Deliverables({ course }: { course: Course }) {
           Pitch court
         </SectionTitle>
         <div className="flex flex-wrap items-center gap-3">
-          <p className="flex-1 rounded-xl border border-white/10 bg-bg-2/50 px-4 py-3 text-[13.5px] leading-relaxed text-ink-2">
+          <p className="flex-1 rounded-xl border border-brand/10 bg-bg-2 px-4 py-3 text-[13.5px] leading-relaxed text-ink-2">
             {pitch}
           </p>
           <CopyButton value={pitch} label="Copier" />

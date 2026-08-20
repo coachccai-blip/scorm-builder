@@ -16,6 +16,37 @@ const BLOCKS: { type: keyof typeof BLOCK_LABELS; text: string }[] = [
   { type: 'branching', text: 'Étude de cas. Aucun choix n’est puni : chaque conséquence explique le réel.' },
   { type: 'sorting', text: 'Glisser-déposer à la souris et alternative clavier. 4 à 8 items.' },
   { type: 'keypoints', text: 'Récapitulatif de fin de boucle, 3 à 4 affirmations courtes.' },
+  {
+    type: 'video',
+    text: 'Vidéo déjà existante, embarquée dans le module. Une par séquence au maximum, jamais en ouverture ni en clôture.',
+  },
+]
+
+const ENGAGEMENT = [
+  {
+    title: 'Fil narratif',
+    text: 'Un rôle donné au participant dès l’ouverture, repris dans les débriefings et dans la synthèse.',
+  },
+  {
+    title: 'Jauge d’enjeu',
+    text: 'La progression racontée plutôt que comptée : elle suit exactement les écrans vus et les questions répondues.',
+  },
+  {
+    title: 'Profil de décision',
+    text: 'Un portrait du style de décision, calculé à partir des choix réellement faits. Jamais une note, jamais un jugement.',
+  },
+  {
+    title: 'Question de confiance',
+    text: '« Plutôt sûr, ou vous tentez ? » posée avant la réponse. Elle n’entre pas dans le décompte des questions et n’ajuste que le ton du retour.',
+  },
+  {
+    title: 'Narration audio',
+    text: 'Un bouton de lecture sur chaque écran, avec choix de vitesse. Un fichier enregistré s’il existe, sinon la voix du navigateur — jamais de lecture automatique.',
+  },
+  {
+    title: 'Exploration libre',
+    text: 'Une fois le module terminé, les écrans interactifs se rejouent sans enjeu. Rien n’est renvoyé au LMS à ce stade.',
+  },
 ]
 
 const RULES = [
@@ -25,22 +56,23 @@ const RULES = [
   'au moins un bloc interactif par boucle',
   'jamais deux fois la même mécanique dans deux boucles consécutives',
   'complétion quand tous les écrans ont été vus et toutes les questions répondues',
-  'aucune ressource externe dans le paquet : ni CDN, ni police distante, ni analytics',
+  'un seul emoji par paragraphe ou par ligne',
+  'aucune ressource externe dans le paquet — à une exception près : la vidéo d’un bloc « video »',
 ]
 
 export function About() {
   return (
     <div className="mx-auto max-w-4xl">
       <header className="mb-10">
-        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent">
-          <span className="h-px w-6 bg-accent" />
+        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent-ink">
+          <span className="h-px w-6 bg-accent-ink" />
           Comment ça marche
         </p>
         <h1 className="font-title text-[clamp(26px,4vw,38px)] font-bold leading-tight tracking-tight text-ink">
           Le cours généré n’est jamais du code.
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
-          L’IA produit un seul artefact : un <code className="text-accent">course.json</code> validé par un
+          L’IA produit un seul artefact : un <code className="text-accent-ink">course.json</code> validé par un
           schéma. Un player générique, écrit une fois à la main et testé, sait rendre n’importe quel
           document conforme. Trois conséquences, toutes souhaitables : la qualité visuelle ne dépend
           plus de l’humeur d’une génération, améliorer le player améliore rétroactivement toutes les
@@ -74,12 +106,26 @@ export function About() {
         </SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           {BLOCKS.map((block) => (
-            <div key={block.type} className="rounded-xl border border-white/10 bg-white/[.03] p-4">
+            <div key={block.type} className="rounded-xl border border-brand/10 bg-brand/[.03] p-4">
               <p className="font-title text-[13.5px] font-semibold text-ink">
                 {BLOCK_LABELS[block.type]}
                 <code className="ml-2 text-[11px] font-normal text-ink-3">{block.type}</code>
               </p>
               <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">{block.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="surface mb-6 p-6">
+        <SectionTitle hint="Ni badges, ni classement, ni comparaison entre apprenants : l’engagement se joue dans le module, pas à côté.">
+          Ce qui tient l’attention
+        </SectionTitle>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {ENGAGEMENT.map((item) => (
+            <div key={item.title} className="rounded-xl border border-brand/10 bg-brand/[.03] p-4">
+              <p className="font-title text-[13.5px] font-semibold text-ink">{item.title}</p>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-3">{item.text}</p>
             </div>
           ))}
         </div>
@@ -98,8 +144,8 @@ export function About() {
             ['cmi.core.exit', 'suspend en cours de route, vide une fois le module complété'],
             ['cmi.interactions.n', 'une entrée par question : id, type=choice, réponse, résultat'],
           ].map(([key, text]) => (
-            <div key={key} className="flex flex-wrap gap-x-4 gap-y-1 border-b border-white/[.07] pb-2.5 last:border-0">
-              <dt className="w-[210px] shrink-0 font-mono text-[12px] text-accent">{key}</dt>
+            <div key={key} className="flex flex-wrap gap-x-4 gap-y-1 border-b border-brand/[.07] pb-2.5 last:border-0">
+              <dt className="w-[210px] shrink-0 font-mono text-[12px] text-accent-ink">{key}</dt>
               <dd className="min-w-[240px] flex-1 text-[13px] leading-relaxed text-ink-2">{text}</dd>
             </div>
           ))}
@@ -110,7 +156,7 @@ export function About() {
         <SectionTitle hint="Tout se passe dans le dépôt : c’est ce qui permet à Claude Code d’ajouter ou de modifier une formation sans passer par une API.">
           Où vivent les formations
         </SectionTitle>
-        <pre className="mb-4 overflow-x-auto whitespace-pre rounded-xl border border-white/10 bg-bg-2/60 p-4 font-mono text-[12px] leading-relaxed text-ink-2">
+        <pre className="mb-4 overflow-x-auto whitespace-pre rounded-xl border border-brand/10 bg-bg-2 p-4 font-mono text-[12px] leading-relaxed text-ink-2">
 {`src/content/courses/
 ├── cir-decouverte.json        module de référence, écrit à la main
 └── <slug>.json                une formation = un fichier`}

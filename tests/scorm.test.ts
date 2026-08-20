@@ -134,7 +134,7 @@ describe('contrôles avant export', () => {
     expect(report.ok).toBe(true)
   })
 
-  it('ne signale aucun problème de contraste sur le thème', () => {
+  it('ne signale aucun problème de contraste sur le thème clair', () => {
     const report = runChecks(course)
     expect(report.warnings.filter((w) => w.message.includes('Contraste'))).toHaveLength(0)
   })
@@ -161,6 +161,50 @@ describe('contrôles avant export', () => {
     broken.assets['assets/svg/cir-process.svg'] =
       '<svg xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>'
     expect(runChecks(broken).blocking.some((f) => f.message.includes('viewBox'))).toBe(true)
+  })
+
+  it('signale une vidéo en première ou dernière position d’une boucle', () => {
+    const modified = JSON.parse(JSON.stringify(course))
+    const loop = modified.loops[3]
+    const video = loop.blocks.find((b: { type: string }) => b.type === 'video')
+    loop.blocks = [video, ...loop.blocks.filter((b: { type: string }) => b.type !== 'video')]
+    const report = runChecks(modified)
+    // La position se signale, elle ne bloque pas l'export.
+    expect(report.ok).toBe(true)
+    expect(report.warnings.some((w) => w.message.includes('première ou dernière'))).toBe(true)
+  })
+
+  it('signale deux vidéos dans la même boucle', () => {
+    const modified = JSON.parse(JSON.stringify(course))
+    const loop = modified.loops[3]
+    const video = loop.blocks.find((b: { type: string }) => b.type === 'video')
+    loop.blocks.splice(2, 0, JSON.parse(JSON.stringify(video)))
+    const report = runChecks(modified)
+    expect(report.warnings.some((w) => w.message.includes('vidéos dans la même boucle'))).toBe(true)
+  })
+
+  it('signale un emoji de trop sans bloquer', () => {
+    const modified = JSON.parse(JSON.stringify(course))
+    modified.summary.takeaways[0] = 'Trop 🧾 d’emojis 📝 ici 🎯'
+    const report = runChecks(modified)
+    expect(report.ok).toBe(true)
+    expect(report.warnings.some((w) => w.message.includes('emojis dans le même texte'))).toBe(true)
+  })
+
+  it('signale l’absence de fil narratif sans bloquer', () => {
+    const modified = JSON.parse(JSON.stringify(course))
+    delete modified.narrativeContext
+    const report = runChecks(modified)
+    expect(report.ok).toBe(true)
+    expect(report.warnings.some((w) => w.message.includes('fil narratif'))).toBe(true)
+  })
+
+  it('signale une narration déclarée que l’export n’embarque pas', () => {
+    const modified = JSON.parse(JSON.stringify(course))
+    modified.audio = { hero: 'assets/audio/hero.mp3' }
+    const report = runChecks(modified)
+    expect(report.ok).toBe(true)
+    expect(report.warnings.some((w) => w.message.includes('fichier(s) audio'))).toBe(true)
   })
 
   it('bloque sur une URL externe dans le contenu', () => {

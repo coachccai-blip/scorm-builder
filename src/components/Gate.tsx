@@ -33,7 +33,7 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
     <div className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-md animate-fade-up">
         <div className="mb-8 flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand ring-1 ring-white/10">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand ring-1 ring-brand/20">
             <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden="true">
               <rect x="9" y="9" width="14" height="3" rx="1.5" fill="#FF6633" />
               <rect x="9" y="15" width="10" height="3" rx="1.5" fill="#eaf1f7" />
@@ -90,8 +90,8 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
               type="submit"
               disabled={!value.trim() || state === 'checking'}
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full
-                bg-gradient-to-r from-accent-2 to-accent px-5 py-3 font-title text-[14px]
-                font-semibold text-white shadow-[0_10px_28px_-12px_rgba(255,102,51,.9)]
+                bg-gradient-to-r from-accent-2 to-accent-ink px-5 py-3 font-title text-[14px]
+                font-semibold text-white shadow-[0_10px_28px_-12px_rgba(168,55,26,.55)]
                 transition hover:-translate-y-px disabled:cursor-not-allowed
                 disabled:opacity-40 disabled:hover:translate-y-0"
             >

@@ -26,13 +26,13 @@
   body {
     @apply bg-bg text-ink font-body antialiased;
     background-image:
-      radial-gradient(60rem 40rem at 12% -10%, rgba(0, 44, 73, 0.85), transparent 60%),
-      radial-gradient(40rem 30rem at 92% 0%, rgba(255, 102, 51, 0.1), transparent 60%);
+      radial-gradient(60rem 40rem at 12% -10%, rgba(0, 44, 73, 0.07), transparent 60%),
+      radial-gradient(40rem 30rem at 92% 0%, rgba(255, 102, 51, 0.08), transparent 60%);
     background-attachment: fixed;
     min-height: 100vh;
   }
   ::selection {
-    @apply bg-accent/30 text-ink;
+    @apply bg-accent/25 text-ink;
   }
   *:focus-visible {
     @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-bg;
@@ -41,20 +41,20 @@
 
 @layer components {
   .surface {
-    @apply rounded-2xl border border-white/10 bg-white/[.04];
+    @apply rounded-2xl border border-brand/10 bg-white shadow-card;
   }
   .surface-hover {
-    @apply transition duration-200 hover:border-white/20 hover:bg-white/[.07];
+    @apply transition duration-200 hover:border-brand/25 hover:shadow-glow;
   }
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-bg-2/60 px-3.5 py-2.5 text-[14.5px]
-      text-ink placeholder:text-ink-3/70 transition focus:border-accent/60;
+    @apply w-full rounded-xl border border-brand/15 bg-white px-3.5 py-2.5 text-[14.5px]
+      text-ink placeholder:text-ink-3/70 transition focus:border-accent-ink;
   }
   .label {
     @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[.14em] text-ink-3;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[.05]
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand/10 bg-brand/[.04]
       px-2.5 py-1 text-[11px] font-medium text-ink-2;
   }
 }
@@ -62,16 +62,16 @@
 /* Barres de défilement discrètes, cohérentes avec le thème sombre. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: rgba(0, 44, 73, 0.22) transparent;
 }
 *::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(0, 44, 73, 0.2);
   border-radius: 99px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
-*::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(0, 44, 73, 0.34); background-clip: content-box; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

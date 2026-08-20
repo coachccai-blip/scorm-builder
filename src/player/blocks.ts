@@ -1,4 +1,4 @@
-import type { Block, Visual } from '../lib/schema'
+import { VIDEO_PROVIDERS, type Block, type Visual } from '../lib/schema'
 import { el, mountSvg } from './dom'
 import { renderIcon } from './icons'
 
@@ -9,11 +9,31 @@ export interface BlockContext {
   onInteraction(): void
   /** Étiquette de la boucle courante, affichée en surtitre. */
   eyebrow: string
+  /** Langue du module, pour les quelques textes que le player ajoute lui-même. */
+  lang: 'fr' | 'en'
   /** État persistant du bloc, conservé entre deux visites de l'écran. */
   state: Record<string, unknown>
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
+
+/**
+ * Formulations de retour. Sur cinq questions, un texte figé s'use vite ;
+ * le « pourquoi » reste propre à la question, seule l'amorce varie.
+ */
+const PRAISE = {
+  fr: ['Exactement', 'C’est ça', 'Bien vu', 'Tout juste'],
+  en: ['Exactly', 'That’s it', 'Well spotted', 'Spot on'],
+}
+const NUDGE = {
+  fr: ['Pas tout à fait', 'Presque', 'On y est presque', 'Pas cette fois'],
+  en: ['Not quite', 'Almost', 'Nearly there', 'Not this time'],
+}
+/** Quand l'apprenant s'était dit sûr et se trompe, le ton se fait plus doux. */
+const REASSURE = {
+  fr: 'C’est un piège classique',
+  en: 'This one catches a lot of people',
+}
 
 const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -196,8 +216,13 @@ function renderHotspots(
   const visited = (ctx.state.visited as Set<number> | undefined) ?? new Set<number>()
   ctx.state.visited = visited
 
-  const viewBox = svg?.getAttribute('viewBox')?.split(/[\s,]+/).map(Number) ?? [0, 0, 800, 450]
-  const [vx, vy, vw, vh] = viewBox.length === 4 ? viewBox : [0, 0, 800, 450]
+  // Le repère vient d'abord du cours : c'est lui qui fait autorité sur la position
+  // des pastilles. À défaut — cours écrits avant l'introduction du champ — on lit
+  // celui du fichier SVG lui-même, ce qui reste plus juste qu'une valeur figée.
+  const declared = block.viewBox?.split(/[\s,]+/).map(Number)
+  const fromFile = svg?.getAttribute('viewBox')?.split(/[\s,]+/).map(Number)
+  const source = declared?.length === 4 ? declared : fromFile?.length === 4 ? fromFile : null
+  const [vx, vy, vw, vh] = source ?? [0, 0, 700, 340]
 
   const buttons: HTMLButtonElement[] = []
 
@@ -524,22 +549,37 @@ export interface QuestionView {
   options: string[]
   answer: number
   why: string
+  confidence?: { enabled: boolean; prompt: string; options: string[] }
+}
+
+/** Choix stable pour une question donnée : le texte ne change pas d'une visite à l'autre. */
+function pick(bank: string[], seed: string): string {
+  let hash = 0
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0
+  return bank[hash % bank.length]
 }
 
 export function renderQuestion(
   question: QuestionView,
   ctx: BlockContext & {
+    lang: 'fr' | 'en'
     position: string
     streak: number
     answered: number | null
+    confidence: number | null
+    onConfidence(index: number): void
     onAnswer(index: number): void
   },
 ): HTMLElement {
   const root = el('section', { class: 'lp-screen' })
+  const t = ctx.lang === 'en' ? 'en' : 'fr'
   root.appendChild(
     el('div', { class: 'lp-quiz-meta' }, [
       el('span', { text: ctx.position }),
-      el('span', { class: 'lp-streak', text: ctx.streak > 1 ? `${ctx.streak} d’affilée` : '' }),
+      el('span', {
+        class: 'lp-streak',
+        text: ctx.streak > 1 ? (t === 'fr' ? `${ctx.streak} d’affilée` : `${ctx.streak} in a row`) : '',
+      }),
     ]),
   )
   root.appendChild(el('h2', { class: 'lp-h', text: question.text }))
@@ -557,11 +597,17 @@ export function renderQuestion(
     })
     const good = chosen === question.answer
     if (good && celebrate) burst(buttons[chosen])
+
+    // Le ton s'ajuste : se tromper en étant sûr de soi mérite d'être désamorcé.
+    const wasConfident = ctx.confidence === 0
+    const heading = good
+      ? pick(PRAISE[t], question.text)
+      : wasConfident
+        ? REASSURE[t]
+        : pick(NUDGE[t], question.text)
+
     why.replaceChildren(
-      el('div', { class: 'lp-why' }, [
-        el('h4', { text: good ? 'Exactement' : 'Pas tout à fait' }),
-        el('p', { text: question.why }),
-      ]),
+      el('div', { class: 'lp-why' }, [el('h4', { text: heading }), el('p', { text: question.why })]),
     )
   }
 
@@ -579,9 +625,78 @@ export function renderQuestion(
     buttons.push(button)
   })
 
+  // --- question de confiance, posée avant la réponse
+  const asksConfidence =
+    question.confidence?.enabled !== false && question.confidence !== undefined
+  const needsConfidence = asksConfidence && ctx.confidence === null && ctx.answered === null
+
+  if (asksConfidence && question.confidence) {
+    const row = el('div', { class: 'lp-confidence' }, [
+      el('span', { class: 'lp-confidence-prompt', text: question.confidence.prompt }),
+    ])
+    question.confidence.options.forEach((label, index) => {
+      const button = el('button', {
+        class: 'lp-confidence-btn',
+        type: 'button',
+        text: label,
+        'aria-pressed': ctx.confidence === index ? 'true' : 'false',
+      })
+      if (ctx.confidence === index) button.classList.add('is-picked')
+      button.addEventListener('click', () => {
+        if (ctx.confidence !== null) return
+        ctx.onConfidence(index)
+      })
+      row.appendChild(button)
+    })
+    root.appendChild(row)
+  }
+
+  if (needsConfidence) {
+    buttons.forEach((b) => {
+      b.disabled = true
+      b.setAttribute('data-state', 'waiting')
+    })
+  }
+
   root.appendChild(options)
   root.appendChild(why)
   if (ctx.answered !== null) lock(ctx.answered)
+  return root
+}
+
+/* ----------------------------------------------------------------- video */
+
+/**
+ * Vidéo tierce, embarquée en iframe. C'est la seule ressource externe autorisée
+ * dans un paquet : l'écran a besoin d'un accès internet pour s'afficher.
+ * Elle ne bloque jamais la navigation — vue = écran affiché, comme partout ailleurs.
+ */
+function renderVideo(block: Extract<Block, { type: 'video' }>, ctx: BlockContext): HTMLElement {
+  const root = el('section', { class: 'lp-screen' })
+  root.appendChild(heading(ctx, block.heading, block))
+
+  const frame = el('div', { class: 'lp-video' })
+  const iframe = el('iframe', {
+    src: `https://${VIDEO_PROVIDERS[block.provider]}/embed/${block.videoId}?rel=0`,
+    title: block.heading,
+    loading: 'lazy',
+    allow: 'accelerometer; clipboard-write; encrypted-media; picture-in-picture',
+    allowfullscreen: true,
+    referrerpolicy: 'strict-origin-when-cross-origin',
+  })
+  frame.appendChild(iframe)
+  root.appendChild(frame)
+
+  if (block.caption) root.appendChild(el('p', { class: 'lp-caption lp-video-caption', text: block.caption }))
+  root.appendChild(
+    el('p', {
+      class: 'lp-video-note',
+      text:
+        ctx.lang === 'en'
+          ? 'This screen streams an external video: it needs an internet connection.'
+          : 'Cet écran diffuse une vidéo externe : il nécessite une connexion internet.',
+    }),
+  )
   return root
 }
 
@@ -603,6 +718,8 @@ export function renderBlock(block: Block, ctx: BlockContext): HTMLElement {
       return renderSorting(block, ctx)
     case 'keypoints':
       return renderKeypoints(block, ctx)
+    case 'video':
+      return renderVideo(block, ctx)
   }
 }
 

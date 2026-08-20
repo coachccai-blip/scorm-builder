@@ -7,8 +7,16 @@ import { ACCESS_DIGEST, ACCESS_KEY } from '../../src/lib/access'
  */
 export const test = base.extend({
   page: async ({ page }, use) => {
+    // Le script s'exécute dans chaque document, y compris l'about:blank
+    // transitoire d'une iframe, où le stockage local n'est pas accessible.
     await page.addInitScript(
-      ([key, digest]) => window.localStorage.setItem(key, digest),
+      ([key, digest]) => {
+        try {
+          window.localStorage.setItem(key, digest)
+        } catch {
+          /* document sans origine : rien à déverrouiller ici */
+        }
+      },
       [ACCESS_KEY, ACCESS_DIGEST] as const,
     )
     await use(page)

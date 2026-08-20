@@ -6,7 +6,7 @@ import { Button, Chip, Icon } from './ui'
 
 const METHOD_TONE: Record<ScormCall['method'], string> = {
   LMSInitialize: 'text-ok',
-  LMSSetValue: 'text-accent',
+  LMSSetValue: 'text-accent-ink',
   LMSGetValue: 'text-ink-3',
   LMSCommit: 'text-ink',
   LMSFinish: 'text-ko',
@@ -37,7 +37,7 @@ function CmiPanel({ api }: { api: FakeScormApi }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-b border-white/10 p-4">
+      <div className="border-b border-brand/10 p-4">
         <p className="label mb-2.5">État CMI transmis</p>
         <dl className="space-y-2">
           {WATCHED.map((key) => {
@@ -87,7 +87,7 @@ function CmiPanel({ api }: { api: FakeScormApi }) {
         )}
         <ul className="space-y-1">
           {calls.map((call) => (
-            <li key={call.n} className="flex gap-2 border-b border-white/[.06] py-1.5 last:border-0">
+            <li key={call.n} className="flex gap-2 border-b border-brand/[.07] py-1.5 last:border-0">
               <span className="w-6 shrink-0 text-right text-ink-3/60">{call.n}</span>
               <span className={`shrink-0 ${METHOD_TONE[call.method]}`}>
                 {call.method.replace('LMS', '')}
@@ -105,6 +105,13 @@ function CmiPanel({ api }: { api: FakeScormApi }) {
         </ul>
       </div>
     </div>
+  )
+}
+
+/** Écrans qui chargent une ressource distante : à signaler avant un import en intranet fermé. */
+function videoScreens(course: Course): string[] {
+  return course.loops.flatMap((loop, i) =>
+    loop.blocks.filter((b) => b.type === 'video').map(() => `séquence ${i + 1} · ${loop.title}`),
   )
 }
 
@@ -162,6 +169,24 @@ export function LmsPreview({ course }: { course: Course }) {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
       <div className="min-w-0">
+        {videoScreens(course).length > 0 && (
+          <div className="mb-3 flex items-start gap-3 rounded-xl border border-accent-ink/30 bg-accent/[.07] p-3.5 text-[12.5px] leading-relaxed text-ink-2">
+            <span className="mt-px text-accent-ink">
+              <Icon name="warning" size={16} />
+            </span>
+            <span>
+              <strong className="text-ink">
+                {videoScreens(course).length} écran
+                {videoScreens(course).length > 1 ? 's' : ''} nécessite
+                {videoScreens(course).length > 1 ? 'nt' : ''} un accès internet
+              </strong>{' '}
+              ({videoScreens(course).join(', ')}). La vidéo est chargée depuis un service
+              externe : ces écrans resteront vides sur un intranet fermé ou derrière un
+              filtrage. Tout le reste du module fonctionne hors ligne.
+            </span>
+          </div>
+        )}
+
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Chip tone="ok">
             <Icon name="shield" size={13} />
@@ -181,7 +206,7 @@ export function LmsPreview({ course }: { course: Course }) {
         </div>
 
         <div
-          className={`surface overflow-hidden bg-bg-2/40 ${narrow ? 'mx-auto w-[390px] max-w-full' : ''}`}
+          className={`surface overflow-hidden bg-bg-2 ${narrow ? 'mx-auto w-[390px] max-w-full' : ''}`}
         >
           <iframe
             key={reloadKey}
@@ -193,7 +218,7 @@ export function LmsPreview({ course }: { course: Course }) {
         </div>
       </div>
 
-      <aside className="surface h-[calc(72vh+44px)] min-h-[564px] overflow-hidden bg-bg-2/40">
+      <aside className="surface h-[calc(72vh+44px)] min-h-[564px] overflow-hidden bg-bg-2">
         <CmiPanel api={api} />
       </aside>
     </div>

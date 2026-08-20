@@ -112,6 +112,10 @@ export sont exécutés sur **toutes** les formations du dépôt.
 | `<slug>-synopsis.md` | onglet Livrables | la fiche du cours pour le catalogue du LMS |
 | `<slug>-vignette-prompt.txt` | onglet Livrables | prompt prêt à coller dans un générateur d'images |
 
+Le thème est **clair** : fond blanc, bleu dominant, orange en accent secondaire.
+Chaque couple couleur / fond porteur de texte tient 4,5:1 et chaque élément graphique
+porteur de sens 3:1 — vérifié automatiquement à chaque contrôle avant export.
+
 Le zip contient :
 
 ```
@@ -126,8 +130,25 @@ Le zip contient :
 └── fonts/montserrat-*.woff2 + OFL.txt
 ```
 
-Aucune ressource externe : ni CDN, ni Google Fonts, ni analytics. Un paquet SCORM doit
-fonctionner dans un intranet fermé.
+Aucune ressource externe : ni CDN, ni Google Fonts, ni analytics — **à une exception
+près**, arbitrée et documentée : un bloc `video` charge une vidéo depuis un domaine
+d'une liste blanche (`youtube-nocookie.com`). Les écrans concernés, et eux seuls,
+demandent un accès internet ; l'aperçu LMS les signale avant l'export. Tout le reste
+fonctionne dans un intranet fermé.
+
+## Ce qui tient l'attention
+
+Le module n'est pas qu'une suite d'écrans : un **rôle** est donné au participant dès
+l'ouverture et repris jusqu'à la synthèse, une **jauge d'enjeu** remplace le
+pourcentage de progression, un **profil de décision** — calculé à partir des choix
+réellement faits, jamais une note — clôt le module, et une **exploration libre** se
+débloque une fois terminé. Une **question de confiance** peut précéder un quiz : elle
+n'entre pas dans le décompte des questions et n'ajuste que le ton du retour.
+
+Chaque écran propose une **lecture à voix haute**, avec un choix de vitesse (×1 / ×1,2).
+Un fichier enregistré est joué s'il existe (`course.audio`) ; sinon le player lit
+l'écran avec la voix du navigateur, segment par segment. Aucune lecture ne démarre
+seule, et aucune ne continue sur l'écran suivant.
 
 ---
 

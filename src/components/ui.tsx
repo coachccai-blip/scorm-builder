@@ -77,9 +77,9 @@ export function Button({
   const sizes = size === 'sm' ? 'px-3.5 py-1.5 text-[12.5px]' : 'px-5 py-2.5 text-[13.5px]'
   const variants = {
     primary:
-      'bg-gradient-to-r from-accent-2 to-accent text-white shadow-[0_10px_28px_-12px_rgba(255,102,51,.9)] hover:-translate-y-px hover:shadow-[0_14px_32px_-12px_rgba(255,102,51,1)]',
-    ghost: 'border border-white/10 text-ink-2 hover:bg-white/[.07] hover:text-ink',
-    outline: 'border border-accent/50 text-accent hover:bg-accent/10',
+      'bg-gradient-to-r from-accent-2 to-accent-ink text-white shadow-[0_10px_28px_-12px_rgba(168,55,26,.55)] hover:-translate-y-px hover:shadow-[0_14px_32px_-12px_rgba(168,55,26,.7)]',
+    ghost: 'border border-brand/10 text-ink-2 hover:bg-brand/[.06] hover:text-ink',
+    outline: 'border border-accent-ink/50 text-accent-ink hover:bg-accent/10',
     danger: 'border border-ko/40 text-ko hover:bg-ko/10',
   }[variant]
 
@@ -141,8 +141,8 @@ export function CopyButton({
 
 export function Chip({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'accent' | 'ok' | 'ko' }) {
   const tones = {
-    default: 'border-white/10 bg-white/[.05] text-ink-2',
-    accent: 'border-accent/40 bg-accent/10 text-accent',
+    default: 'border-brand/10 bg-brand/[.04] text-ink-2',
+    accent: 'border-accent-ink/40 bg-accent/10 text-accent-ink-ink',
     ok: 'border-ok/40 bg-ok/10 text-ok',
     ko: 'border-ko/40 bg-ko/10 text-ko',
   }[tone]
@@ -184,7 +184,7 @@ export function Field({
 export function CodeBlock({ text, maxHeight = 420 }: { text: string; maxHeight?: number }) {
   return (
     <pre
-      className="overflow-auto rounded-xl border border-white/10 bg-bg-2/70 p-4 text-[12.5px] leading-relaxed text-ink-2"
+      className="overflow-auto rounded-xl border border-brand/10 bg-bg-2 p-4 text-[12.5px] leading-relaxed text-ink-2"
       style={{ maxHeight }}
     >
       {text}
@@ -195,7 +195,7 @@ export function CodeBlock({ text, maxHeight = 420 }: { text: string; maxHeight?:
 export function Empty({ icon = 'sparkles', title, children }: { icon?: string; title: string; children?: ReactNode }) {
   return (
     <div className="surface flex flex-col items-center gap-3 px-8 py-16 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
+      <span className="grid h-14 w-14 place-items-center rounded-2xl border border-accent-ink/30 bg-accent/10 text-accent-ink-ink">
         <Icon name={icon} size={24} />
       </span>
       <h3 className="font-title text-[17px] font-semibold text-ink">{title}</h3>
@@ -230,18 +230,18 @@ export function Modal({
 
   if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-brand/40 p-4 backdrop-blur-sm sm:p-8">
       <div
-        className={`surface my-auto w-full ${wide ? 'max-w-4xl' : 'max-w-2xl'} animate-fade-up bg-bg-2/95 shadow-glow`}
+        className={`surface my-auto w-full ${wide ? 'max-w-4xl' : 'max-w-2xl'} animate-fade-up bg-white shadow-glow`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-brand/10 px-6 py-4">
           <h2 className="font-title text-[16px] font-semibold text-ink">{title}</h2>
           <button
             onClick={onClose}
-            className="rounded-full p-1.5 text-ink-3 transition hover:bg-white/10 hover:text-ink"
+            className="rounded-full p-1.5 text-ink-3 transition hover:bg-brand/10 hover:text-ink"
             aria-label="Fermer"
           >
             <Icon name="close" size={18} />

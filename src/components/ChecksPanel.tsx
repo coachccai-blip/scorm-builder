@@ -121,13 +121,13 @@ export function ChecksPanel({ course }: { course: Course }) {
             Points de vigilance
           </SectionTitle>
           {report.warnings.length === 0 ? (
-            <p className="rounded-xl border border-white/10 bg-white/[.03] px-4 py-3 text-[13px] text-ink-3">
+            <p className="rounded-xl border border-brand/10 bg-brand/[.03] px-4 py-3 text-[13px] text-ink-3">
               Rien à signaler.
             </p>
           ) : (
             <ul className="space-y-2">
               {report.warnings.map((finding, i) => (
-                <li key={i} className="rounded-xl border border-accent/25 bg-accent/[.06] px-4 py-3">
+                <li key={i} className="rounded-xl border border-accent-ink/25 bg-accent/[.06] px-4 py-3">
                   <p className="text-[13px] leading-relaxed text-ink-2">{finding.message}</p>
                   {finding.where && (
                     <p className="mt-1 font-mono text-[11px] text-ink-3">{finding.where}</p>

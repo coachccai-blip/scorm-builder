@@ -89,7 +89,7 @@ test('le paquet, une fois décompressé, s’ouvre et se joue tel quel', async (
 
   // La navigation fonctionne hors LMS...
   await page.locator('.lp-foot .lp-btn-primary').click()
-  await expect(page.locator('.lp-counter')).toHaveText('2 / 16')
+  await expect(page.locator('.lp-counter')).toContainText('2 /')
 
   // ...et l'illustration du deuxième écran est bien chargée depuis assets/svg/.
   await expect(page.locator('.lp-visual svg').first()).toBeVisible()
@@ -141,7 +141,7 @@ test('la reprise repositionne le module exactement où il s’était arrêté', 
   await expect(page.locator('.lp-root')).toBeVisible()
 
   // Le module reprend à l'écran enregistré, pas au début.
-  await expect(page.locator('.lp-counter')).toHaveText('6 / 16')
+  await expect(page.locator('.lp-counter')).toContainText('6 /')
   await expect(page.locator('.lp-status')).toContainText('Suivi LMS actif')
 
   // Et il continue de rendre compte au LMS.

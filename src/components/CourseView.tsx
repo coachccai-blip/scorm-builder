@@ -38,7 +38,7 @@ export function CourseView({ slug, tab }: { slug: string; tab?: string }) {
     return (
       <Empty title="Formation introuvable" icon="search">
         Cette formation n’existe pas (ou plus) dans l’archive.{' '}
-        <button onClick={() => navigate('/')} className="text-accent underline">
+        <button onClick={() => navigate('/')} className="text-accent-ink underline">
           Revenir à la galerie
         </button>
         .
@@ -125,7 +125,7 @@ export function CourseView({ slug, tab }: { slug: string; tab?: string }) {
         </div>
       )}
 
-      <div className="mb-6 flex flex-wrap items-center gap-1 border-b border-white/10">
+      <div className="mb-6 flex flex-wrap items-center gap-1 border-b border-brand/10">
         {TABS.map((item) => (
           <button
             key={item.key}
@@ -138,7 +138,7 @@ export function CourseView({ slug, tab }: { slug: string; tab?: string }) {
           >
             <Icon name={item.icon} size={16} />
             {item.label}
-            {item.key === 'editeur' && dirty && <span className="h-1.5 w-1.5 rounded-full bg-accent" />}
+            {item.key === 'editeur' && dirty && <span className="h-1.5 w-1.5 rounded-full bg-accent-ink" />}
           </button>
         ))}
       </div>

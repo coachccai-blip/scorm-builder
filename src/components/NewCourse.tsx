@@ -45,8 +45,8 @@ export function NewCourse() {
   return (
     <div>
       <header className="mb-8 max-w-3xl">
-        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent">
-          <span className="h-px w-6 bg-accent" />
+        <p className="mb-3 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.2em] text-accent-ink">
+          <span className="h-px w-6 bg-accent-ink" />
           Nouvelle formation
         </p>
         <h1 className="font-title text-[clamp(26px,4vw,38px)] font-bold leading-tight tracking-tight text-ink">
@@ -55,7 +55,7 @@ export function NewCourse() {
         <p className="mt-3 text-[14.5px] leading-relaxed text-ink-2">
           Cette application ne rédige pas le cours : elle prépare une consigne complète — schéma,
           règles structurelles, consignes de rédaction, charte — que <strong className="text-ink">Claude Code</strong>{' '}
-          exécute dans le dépôt. Le module produit est un simple <code className="text-accent">course.json</code>,
+          exécute dans le dépôt. Le module produit est un simple <code className="text-accent-ink">course.json</code>,
           et il apparaît dans la galerie dès qu’il est écrit.
         </p>
       </header>
@@ -92,13 +92,13 @@ export function NewCourse() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Langue">
-                  <div className="flex gap-1 rounded-full border border-white/10 bg-white/[.03] p-1">
+                  <div className="flex gap-1 rounded-full border border-brand/10 bg-brand/[.03] p-1">
                     {(['fr', 'en'] as const).map((value) => (
                       <button
                         key={value}
                         onClick={() => set('lang', value)}
                         className={`flex-1 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition ${
-                          brief.lang === value ? 'bg-accent text-white' : 'text-ink-3 hover:text-ink'
+                          brief.lang === value ? 'bg-accent-ink text-white' : 'text-ink-3 hover:text-ink'
                         }`}
                       >
                         {value === 'fr' ? 'Français' : 'English'}
@@ -108,13 +108,13 @@ export function NewCourse() {
                 </Field>
 
                 <Field label="Durée cible">
-                  <div className="flex gap-1 rounded-full border border-white/10 bg-white/[.03] p-1">
+                  <div className="flex gap-1 rounded-full border border-brand/10 bg-brand/[.03] p-1">
                     {([5, 8, 12] as const).map((value) => (
                       <button
                         key={value}
                         onClick={() => set('minutes', value)}
                         className={`flex-1 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition ${
-                          brief.minutes === value ? 'bg-accent text-white' : 'text-ink-3 hover:text-ink'
+                          brief.minutes === value ? 'bg-accent-ink text-white' : 'text-ink-3 hover:text-ink'
                         }`}
                       >
                         {value} min
@@ -161,11 +161,11 @@ export function NewCourse() {
 
               <button
                 onClick={() => set('reviewPlanFirst', !brief.reviewPlanFirst)}
-                className="flex w-full items-start gap-3 rounded-xl border border-white/10 bg-white/[.03] p-4 text-left transition hover:bg-white/[.06]"
+                className="flex w-full items-start gap-3 rounded-xl border border-brand/10 bg-brand/[.03] p-4 text-left transition hover:bg-brand/[.06]"
               >
                 <span
                   className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border transition ${
-                    brief.reviewPlanFirst ? 'border-accent bg-accent text-white' : 'border-white/20 text-transparent'
+                    brief.reviewPlanFirst ? 'border-accent bg-accent-ink text-white' : 'border-brand/25 text-transparent'
                   }`}
                 >
                   <Icon name="check" size={13} />
@@ -193,8 +193,8 @@ export function NewCourse() {
                   <span
                     className={`grid h-6 w-6 shrink-0 place-items-center rounded-lg text-[11px] font-bold ${
                       i === 2 && brief.reviewPlanFirst
-                        ? 'bg-accent text-white'
-                        : 'border border-white/10 text-ink-3'
+                        ? 'bg-accent-ink text-white'
+                        : 'border border-brand/10 text-ink-3'
                     }`}
                   >
                     {i + 1}

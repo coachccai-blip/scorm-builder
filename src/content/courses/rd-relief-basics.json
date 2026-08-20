@@ -25,10 +25,11 @@
     "Name the one habit that decides whether a claim survives a review"
   ],
   "assets": {
-    "assets/svg/rd-hero.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Uncertainty at the start, evidence at the end\">\n  <defs>\n    <linearGradient id=\"rdArc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#ff5f7e\" stop-opacity=\".8\"/>\n      <stop offset=\"0.55\" stop-color=\"#FF6633\"/>\n      <stop offset=\"1\" stop-color=\"#35d39a\"/>\n    </linearGradient>\n    <linearGradient id=\"rdPanel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#002C49\" stop-opacity=\".85\"/>\n      <stop offset=\"1\" stop-color=\"#002235\" stop-opacity=\".25\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"50\" y=\"50\" width=\"700\" height=\"200\" rx=\"20\" fill=\"url(#rdPanel)\" stroke=\"#FFFFFF\" stroke-opacity=\".12\"/>\n  <path d=\"M110 210 C 250 210 260 90 400 90 S 560 200 690 110\" fill=\"none\" stroke=\"url(#rdArc)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"110\" cy=\"210\" r=\"8\" fill=\"#ff5f7e\"/>\n  <circle cx=\"400\" cy=\"90\" r=\"8\" fill=\"#FF6633\"/>\n  <circle cx=\"690\" cy=\"110\" r=\"8\" fill=\"#35d39a\"/>\n  <g font-family=\"Montserrat, Arial\" font-size=\"13\">\n    <text x=\"110\" y=\"240\" text-anchor=\"middle\" fill=\"#a7bacb\">unknown</text>\n    <text x=\"400\" y=\"72\" text-anchor=\"middle\" fill=\"#a7bacb\">trials</text>\n    <text x=\"690\" y=\"140\" text-anchor=\"middle\" fill=\"#a7bacb\">evidence</text>\n  </g>\n  <text x=\"400\" y=\"272\" text-anchor=\"middle\" fill=\"#6c8296\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">The scheme pays for the attempt, not for the success.</text>\n</svg>"
+    "assets/svg/rd-hero.svg": "<svg viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Uncertainty at the start, evidence at the end\">\n  <defs>\n    <linearGradient id=\"rdArc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0\" stop-color=\"#C92A50\" stop-opacity=\".8\"/>\n      <stop offset=\"0.55\" stop-color=\"#C34024\"/>\n      <stop offset=\"1\" stop-color=\"#0F7A57\"/>\n    </linearGradient>\n    <linearGradient id=\"rdPanel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0\" stop-color=\"#E7EEF5\"/>\n      <stop offset=\"1\" stop-color=\"#F7FAFC\"/>\n    </linearGradient>\n  </defs>\n  <rect x=\"50\" y=\"50\" width=\"700\" height=\"200\" rx=\"20\" fill=\"url(#rdPanel)\" stroke=\"#002C49\" stroke-opacity=\".14\"/>\n  <path d=\"M110 210 C 250 210 260 90 400 90 S 560 200 690 110\" fill=\"none\" stroke=\"url(#rdArc)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"110\" cy=\"210\" r=\"8\" fill=\"#C92A50\"/>\n  <circle cx=\"400\" cy=\"90\" r=\"8\" fill=\"#C34024\"/>\n  <circle cx=\"690\" cy=\"110\" r=\"8\" fill=\"#0F7A57\"/>\n  <g font-family=\"Montserrat, Arial\" font-size=\"13\">\n    <text x=\"110\" y=\"240\" text-anchor=\"middle\" fill=\"#3E5872\">unknown</text>\n    <text x=\"400\" y=\"72\" text-anchor=\"middle\" fill=\"#3E5872\">trials</text>\n    <text x=\"690\" y=\"140\" text-anchor=\"middle\" fill=\"#3E5872\">evidence</text>\n  </g>\n  <text x=\"400\" y=\"272\" text-anchor=\"middle\" fill=\"#54708C\" font-family=\"Montserrat, Arial\" font-size=\"12.5\">The scheme pays for the attempt, not for the success.</text>\n</svg>"
   },
   "theme": {
-    "palette": "immersive-dark",
+    "palette": "clair",
+    "mode": "light",
     "accentHue": "orange"
   },
   "loops": [
@@ -201,7 +202,15 @@
               "Was the result launched to customers?"
             ],
             "answer": 1,
-            "why": "The test is about knowledge available at the start, not about cost, size or commercial outcome. If the route was known, the work is development."
+            "why": "The test is about knowledge available at the start, not about cost, size or commercial outcome. If the route was known, the work is development.",
+            "confidence": {
+              "enabled": true,
+              "prompt": "Before you answer: sure, or having a go?",
+              "options": [
+                "Fairly sure",
+                "Having a go"
+              ]
+            }
           },
           {
             "id": "l2q2",
@@ -295,6 +304,18 @@
       "Difficult work is not research: the test is what the field already knew at the start.",
       "Dated notes written during the work are worth more than any narrative written later."
     ],
-    "nextSteps": "Before your first client call, prepare three questions: what did the team get stuck on this year, what was written down while it happened, and who keeps the time records. Ten minutes of answers will tell you whether a claim is worth building."
+    "nextSteps": "Before your first client call, prepare three questions: what did the team get stuck on this year, what was written down while it happened, and who keeps the time records. Ten minutes of answers will tell you whether a claim is worth building.",
+    "decisionProfile": {
+      "enabled": true
+    }
+  },
+  "audio": {},
+  "narrativeContext": {
+    "role": "You are the junior consultant on this file. Your first client call starts in six minutes, and nobody will answer for you.",
+    "stakeGauge": {
+      "label": "Client confidence",
+      "startValue": 10,
+      "maxValue": 100
+    }
   }
 }

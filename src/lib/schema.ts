@@ -74,6 +74,16 @@ export const hotspotsBlockSchema = z.object({
   type: z.literal('hotspots'),
   heading: nonEmpty,
   svg: nonEmpty,
+  /**
+   * Repère du SVG référencé, au format « minX minY largeur hauteur ».
+   * C'est lui qui permet de placer les pastilles en pourcentage quelle que soit
+   * la taille réelle de l'illustration. Facultatif pour les cours archivés avant
+   * son introduction : le player retombe alors sur le viewBox du fichier lui-même.
+   */
+  viewBox: z
+    .string()
+    .regex(/^-?\d+(\.\d+)?( -?\d+(\.\d+)?){3}$/, 'format attendu : « minX minY largeur hauteur »')
+    .optional(),
   hint: z.string().default('Touchez les points pour explorer'),
   points: z
     .array(
@@ -148,6 +158,23 @@ export const sortingBlockSchema = z.object({
     .max(8),
 })
 
+/**
+ * Vidéo tierce déjà existante, embarquée dans le module.
+ * Un parcours 360Learning ne peut pas combiner un SCORM avec d'autres activités :
+ * la seule façon que l'apprenant voie tout d'un geste est d'embarquer la vidéo ici.
+ * C'est la seule exception à la règle « aucune ressource externe ».
+ */
+export const VIDEO_PROVIDERS = { youtube: 'www.youtube-nocookie.com' } as const
+
+export const videoBlockSchema = z.object({
+  ...decor,
+  type: z.literal('video'),
+  heading: nonEmpty,
+  provider: z.enum(['youtube']),
+  videoId: z.string().regex(/^[A-Za-z0-9_-]{6,20}$/, 'identifiant de vidéo invalide'),
+  caption: z.string().optional(),
+})
+
 export const keypointsBlockSchema = z.object({
   ...decor,
   type: z.literal('keypoints'),
@@ -160,6 +187,7 @@ export const keypointsBlockSchema = z.object({
 
 export const blockSchema = z.discriminatedUnion('type', [
   heroBlockSchema,
+  videoBlockSchema,
   narrativeBlockSchema,
   hotspotsBlockSchema,
   sliderSimBlockSchema,
@@ -175,6 +203,18 @@ export const questionSchema = z
     options: z.array(nonEmpty).min(2).max(4),
     answer: z.number().int().min(0),
     why: nonEmpty,
+    /**
+     * Question de confiance posée avant la réponse. Purement déclarative :
+     * elle ne compte pas dans les 5 questions du module, ne conditionne ni le
+     * score ni la complétion, et ne sert qu'à ajuster le ton du retour.
+     */
+    confidence: z
+      .object({
+        enabled: z.boolean().default(true),
+        prompt: nonEmpty,
+        options: z.array(nonEmpty).length(2),
+      })
+      .optional(),
   })
   .superRefine((q, ctx) => {
     if (q.answer >= q.options.length) {
@@ -228,14 +268,52 @@ export const courseSchema = z
     assets: z.record(nonEmpty).default({}),
     theme: z
       .object({
-        palette: z.string().default('immersive-dark'),
+        palette: z.string().default('clair'),
+        mode: z.enum(['light', 'dark']).default('light'),
         accentHue: z.string().default('orange'),
       })
-      .default({ palette: 'immersive-dark', accentHue: 'orange' }),
+      .default({ palette: 'clair', mode: 'light', accentHue: 'orange' }),
+
+    /**
+     * Narration pré-enregistrée, écran par écran : `{ stepKey: chemin | null }`.
+     * Une clé absente, une valeur nulle ou un fichier introuvable donnent le même
+     * résultat — le player bascule silencieusement sur la voix du navigateur.
+     */
+    audio: z.record(z.string().nullable()).default({}),
+
+    /**
+     * Fil narratif du module : le rôle donné au participant, et la jauge d'enjeu
+     * qui matérialise sa progression. Facultatif au schéma, recommandé à la relecture.
+     */
+    narrativeContext: z
+      .object({
+        role: nonEmpty,
+        mascot: z
+          .object({ enabled: z.boolean().default(false), svg: z.string().optional(), name: z.string().optional() })
+          .optional(),
+        stakeGauge: z
+          .object({
+            label: nonEmpty,
+            startValue: z.number().min(0).max(100).default(0),
+            maxValue: z.number().min(1).max(100).default(100),
+          })
+          .optional(),
+      })
+      .optional(),
     loops: z.array(loopSchema).min(3).max(4),
     summary: z.object({
       takeaways: z.array(nonEmpty).min(3).max(5),
       nextSteps: nonEmpty,
+      /**
+       * Portrait du style de décision, calculé par le player à partir des choix
+       * réellement faits dans les blocs `branching`. Jamais un score, jamais un jugement.
+       */
+      decisionProfile: z
+        .object({
+          enabled: z.boolean().default(true),
+          tone: z.string().optional(),
+        })
+        .optional(),
     }),
   })
   .superRefine((course, ctx) => {
@@ -317,32 +395,6 @@ export const courseSchema = z
       })
     }
 
-    // Un emoji au maximum par paragraphe : il doit rester un repère, pas une décoration.
-    const walk = (value: unknown, path: (string | number)[]) => {
-      if (typeof value === 'string') {
-        const last = path[path.length - 1]
-        if (last === 'emoji') return
-        if (countEmoji(value) > 1) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path,
-            message: `${countEmoji(value)} emojis dans le même texte : un seul est autorisé`,
-          })
-        }
-        return
-      }
-      if (Array.isArray(value)) {
-        value.forEach((item, i) => walk(item, [...path, i]))
-        return
-      }
-      if (value && typeof value === 'object') {
-        Object.entries(value).forEach(([key, item]) => walk(item, [...path, key]))
-      }
-    }
-    walk(course.loops, ['loops'])
-    walk(course.summary, ['summary'])
-    walk(course.objectives, ['objectives'])
-
     // Identifiants de questions uniques — ils servent de clés cmi.interactions.
     const qids: string[] = course.loops.flatMap((l) => l.check.questions.map((q) => q.id))
     const dupes = qids.filter((id, i) => qids.indexOf(id) !== i)
@@ -370,6 +422,26 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   branching: 'Étude de cas',
   sorting: 'Tri / association',
   keypoints: 'Points clés',
+  video: 'Vidéo',
+}
+
+/** Parcourt tous les textes d'un document, chemin compris. Sert aux contrôles. */
+export function walkStrings(
+  value: unknown,
+  visit: (text: string, path: (string | number)[]) => void,
+  path: (string | number)[] = [],
+) {
+  if (typeof value === 'string') {
+    visit(value, path)
+    return
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, i) => walkStrings(item, visit, [...path, i]))
+    return
+  }
+  if (value && typeof value === 'object') {
+    Object.entries(value).forEach(([key, item]) => walkStrings(item, visit, [...path, key]))
+  }
 }
 
 export type ParseResult =
@@ -401,6 +473,17 @@ export function migrate(raw: unknown): unknown {
   if (doc.loops === undefined && Array.isArray(doc.modules)) {
     doc.loops = doc.modules
     delete doc.modules
+  }
+  // La narration est arrivée après les premiers cours : sans cette valeur par
+  // défaut, un cours archivé plus tôt refuserait de s'ouvrir.
+  if (doc.audio === undefined || doc.audio === null) doc.audio = {}
+  // Le thème est passé au clair : les cours écrits avant n'ont pas de `mode`.
+  if (doc.theme && typeof doc.theme === 'object') {
+    const theme = doc.theme as Record<string, unknown>
+    if (theme.mode === undefined) theme.mode = 'light'
+    if (theme.palette === 'immersive-dark' || theme.palette === 'leyton-immersive') {
+      theme.palette = 'clair'
+    }
   }
   return doc
 }
